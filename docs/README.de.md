@@ -116,6 +116,8 @@ Die installierten Moduldateien werden in den Backupordner verschoben. Die Hostfr
 
 ## Pulsband für Aufnahme und Stream
 
+Einrichtungsseite, Browser-Pulsband und Statusmeldungen sind auf Englisch.
+
 Die zusätzliche Browserquelle wird in **OBS zwischen Fußkamera und Spielfeld** platziert. Sie ist optional und unabhängig von der neuen Banderole direkt im Spiel. Wer nur das Spiel aufnimmt, bekommt die Spielbanderole bereits in der Aufnahme; für eine eigene Kamera-/Spiel-Komposition steht dieses separate Streamband zur Verfügung.
 
 1. Im Desktop-Installer denselben Spiel-/Datenordner wählen und **Start OBS pulse band** anklicken. Das Fenster während der Aufnahme geöffnet lassen; **Stop OBS pulse band** oder Schließen des Fensters beendet den Dienst. Alternativ bleiben die bisherigen Python-Starter verwendbar.

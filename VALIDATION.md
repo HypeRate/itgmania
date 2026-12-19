@@ -8,7 +8,7 @@ Version 0.5.0 was exercised on macOS with ITGmania 1.3.0 and Simply Love 5.9.0.
 - **Module lifecycle/input checks:** persistent SystemLayer initialization, command-name collisions, ID entry, native input isolation during editing, save/cancel, banner height/inset, mode switching, and restoration of foreign actor wrappers.
 - **History/banner checks:** 30-second warm-up, positive/negative change, interpolation for irregular updates, gaps, stale data, bounded memory, settings migration, and non-overlapping layout at 4:3 through ultrawide aspect ratios.
 - **25 Python tests:** installer backups and upgrades, uninstall, preference preservation, symlink/local-change handling, platform-specific defaults, portable layouts, ambiguous discovery, process checks, local HTTP routes, ID changes, missing configuration, and host/origin restrictions.
-- **10 JavaScript tests:** stream history/delta, gaps, stale readings, memory bounds, graph range, subscription protocol, keepalive, reconnect, and ID changes.
+- **11 JavaScript tests:** stream history/delta, gaps, stale readings, memory bounds, graph range, subscription protocol, keepalive, reconnect, ID changes, and overlay stop/restart after local-server loss.
 
 All tests use synthetic IDs/readings or temporary directories. No live HypeRate device is needed for CI.
 
@@ -46,3 +46,15 @@ Public documentation screenshots use simulated readings, not recorded personal h
 - OBS instructions target its Browser Source. No automatic changes are made to OBS scenes.
 
 Run commands are listed in the main [README](README.md).
+
+## Mac device validation (0.7.1)
+
+On macOS 27.3 / Apple Silicon, the 0.7.0 download failed to open because its
+explicit ad-hoc signing option incorrectly enabled Developer ID runtime options.
+The corrected 0.7.1 app was opened normally from Applications, used to update an
+existing ITGmania 1.3.0 / Simply Love 5.9.0 installation through its GUI, and used
+to start the optional local OBS server. All six installed Lua files matched the
+package; the ID/layout JSON and Preferences.ini remained byte-for-byte unchanged.
+The game restarted with live reception, and the browser band displayed live
+measurements, a rolling graph and a completed 30-second change. No personal IDs,
+measurement values or device screenshots are published in these notes.

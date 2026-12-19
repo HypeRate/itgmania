@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="de">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HypeRate · Pulsband</title><link rel="stylesheet" href="/overlay.css"></head>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HypeRate · Pulse band</title><link rel="stylesheet" href="/overlay.css"></head>
 <body>
-  <main id="band" aria-label="Live-Puls und Verlauf">
-    <div id="demo" hidden>VORSCHAU · BEISPIELDATEN</div>
-    <header><span>HERZFREQUENZ</span><span id="status" role="status">VERBINDE …</span></header>
-    <section class="reading"><span class="heart" aria-hidden="true">♥</span><strong id="bpm">—</strong><span class="unit">PULS<br><b>bpm</b></span></section>
-    <section class="trend"><strong id="delta">—</strong><span id="delta-note">VERÄNDERUNG · 30 S</span></section>
-    <section class="history" aria-label="Gemessener Puls der letzten 60 Sekunden">
-      <div class="graph-label"><span>VERLAUF · 60 S</span><span id="range">—</span></div>
-      <svg viewBox="0 0 360 112" role="img" aria-label="Pulsverlauf, keine EKG-Kurve">
+  <main id="band" aria-label="Live heart rate and history">
+    <div id="demo" hidden>PREVIEW · SAMPLE DATA</div>
+    <header><span>HEART RATE</span><span id="status" role="status">CONNECTING …</span></header>
+    <section class="reading"><span class="heart" aria-hidden="true">♥</span><strong id="bpm">—</strong><span class="unit">PULSE<br><b>bpm</b></span></section>
+    <section class="trend"><strong id="delta">—</strong><span id="delta-note">CHANGE · 30 S</span></section>
+    <section class="history" aria-label="Measured heart rate over the last 60 seconds">
+      <div class="graph-label"><span>HISTORY · 60 S</span><span id="range">—</span></div>
+      <svg viewBox="0 0 360 112" role="img" aria-label="Heart-rate trend">
         <path class="grid" d="M0 28H360 M0 56H360 M0 84H360 M90 0V112 M180 0V112 M270 0V112"/>
         <path id="line" d=""/><circle id="last-point" r="3" visibility="hidden"/>
       </svg>
-      <div class="axis"><span>−60 s</span><span>JETZT</span></div>
+      <div class="axis"><span>−60 s</span><span>NOW</span></div>
     </section>
-    <footer><span>HYPERATE</span><span id="hint">Warte auf Live-Puls</span></footer>
+    <footer><span>HYPERATE</span><span id="hint">Waiting for live heart rate</span></footer>
   </main>
   <script type="module" src="/overlay.mjs"></script>
 </body>

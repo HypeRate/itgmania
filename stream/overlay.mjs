@@ -6,8 +6,8 @@ const history = new PulseHistory();
 const now = () => performance.now();
 const demo = location.pathname === '/preview';
 let state = 'connecting', configError = false, configPending = false, previousID = null;
-const names = {setup:'ID FEHLT',connecting:'VERBINDE …',joining:'ANMELDUNG …',
-  waiting:'WARTE AUF PULS',live:'LIVE',stale:'KEIN AKTUELLER PULS',offline:'OFFLINE',rejected:'ZUGRIFF ABGELEHNT'};
+const names = {setup:'ENTER ID IN-GAME',connecting:'CONNECTING …',joining:'JOINING …',
+  waiting:'WAITING FOR PULSE',live:'LIVE',stale:'NO RECENT PULSE',offline:'OFFLINE',rejected:'ACCESS REJECTED'};
 const client = new HypeRateClient({ now, socket: url => new WebSocket(url),
   onReading: (bpm, time) => history.add(bpm, time), onStatus: value => { state = value; } });
 
@@ -15,25 +15,25 @@ function render() {
   const time = now(), view = history.view(time);
   const live = state === 'live' && view.bpm !== null;
   $('band').dataset.state = live ? 'live' : state;
-  $('status').textContent = demo ? 'BEISPIEL' : configError ? 'STARTER NICHT ERREICHBAR' : names[state];
+  $('status').textContent = demo ? 'SAMPLE' : configError ? 'STARTER OFFLINE' : names[state];
   $('bpm').textContent = live ? view.bpm : '—';
   $('delta').textContent = live && view.delta !== null
     ? `${view.delta > 0 ? '↗ +' : view.delta < 0 ? '↘ −' : '→ '}${Math.abs(view.delta)} bpm` : '—';
-  $('delta-note').textContent = live && view.delta === null ? 'SAMMELT VERGLEICH · 30 S' : 'VERÄNDERUNG · 30 S';
+  $('delta-note').textContent = live && view.delta === null ? 'COLLECTING BASELINE · 30 S' : 'CHANGE · 30 S';
   const plot = graph(view.samples, time);
   $('line').setAttribute('d', plot.path);
   const point = plot.points.at(-1);
   $('last-point').setAttribute('visibility', point ? 'visible' : 'hidden');
   if (point) { $('last-point').setAttribute('cx', point.x); $('last-point').setAttribute('cy', point.y); }
   $('range').textContent = plot.low === null ? '—' : `${plot.low}–${plot.high} bpm`;
-  $('hint').textContent = demo ? 'Nur Beispieldaten · keine Live-Verbindung'
-    : configError ? 'HypeRate-Installer öffnen und OBS-Pulsband starten'
-    : state === 'setup' ? 'ID im Spiel mit F8 eingeben'
-    : state === 'live' ? 'Pulsverlauf · Skala passt sich an'
-    : state === 'stale' ? 'Seit 15 s keine neue Messung'
-    : state === 'rejected' ? 'HypeRate-Zugang wurde abgelehnt'
-    : state === 'offline' ? 'Verbindung wird automatisch erneuert'
-    : 'HypeRate-App muss laufend senden';
+  $('hint').textContent = demo ? 'Sample data only · no live connection'
+    : configError ? 'Open HypeRate and start the OBS pulse band'
+    : state === 'setup' ? 'Enter your ID in-game with F8'
+    : state === 'live' ? 'Heart-rate trend · scale adjusts automatically'
+    : state === 'stale' ? 'No new measurement for 15 seconds'
+    : state === 'rejected' ? 'HypeRate access was rejected'
+    : state === 'offline' ? 'Reconnecting automatically'
+    : 'Keep your HypeRate app/device broadcasting';
 }
 
 async function configure() {
@@ -46,7 +46,13 @@ async function configure() {
     configError = false;
     if (previousID !== config.id) { history.clear(); previousID = config.id; }
     client.configure(config);
-  } catch { configError = true; }
+  } catch {
+    configError = true;
+    // Stopping the desktop server also stops live reception in an open source.
+    client.configure({ id: '', apiKey: '' });
+    history.clear();
+    previousID = null;
+  }
   finally { configPending = false; }
 }
 

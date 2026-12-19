@@ -30,7 +30,7 @@ A standalone [Simply Love](https://github.com/Simply-Love/Simply-Love-SM5) modul
 | Platform validation | In-game checks on macOS; automated installer/HTTP checks on all three systems |
 | Heart-rate source | A HypeRate device/app actively broadcasting under your device/session ID |
 
-This is not a generic StepMania addon or an addon for every ITGmania theme. The in-game interface follows the theme language: German for `de`, English otherwise. The optional browser overlay currently has German interface text.
+This is not a generic StepMania addon or an addon for every ITGmania theme. The in-game interface follows the theme language: German for `de`, English otherwise. The desktop installer, browser setup page and OBS overlay use English.
 
 ## Quick start
 

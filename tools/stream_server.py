@@ -122,13 +122,13 @@ def main():
     except (OSError, ValueError) as error:
         parser.exit(1, "HypeRate: " + str(error) + "\n")
     url = f"http://127.0.0.1:{args.port}"
-    print(f"HypeRate Pulsband {VERSION}\nEinrichtung: {url}/\nOBS-Browserquelle: {url}/overlay\nGröße: 1080 x 360\nZum Stoppen Ctrl+C drücken.", flush=True)
+    print(f"HypeRate pulse band {VERSION}\nSetup: {url}/\nOBS Browser Source: {url}/overlay\nSize: 1080 x 360\nPress Ctrl+C to stop.", flush=True)
     if not args.no_open:
         webbrowser.open(url + "/")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nPulsband gestoppt.")
+        print("\nPulse band stopped.")
     finally:
         server.server_close()
 

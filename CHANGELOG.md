@@ -5,6 +5,8 @@
 - Use PyInstaller's supported default ad-hoc signing mode for Mac builds. The explicit `--codesign-identity -` option in 0.7.0 enabled incompatible Developer ID runtime options and could block the embedded Python library on launch.
 - Check the Mac signature mode during packaging and test the app through LaunchServices, matching normal Finder launches.
 - Update OBS setup/recovery messages for the standalone application.
+- English browser setup page, OBS overlay, connection states, sample preview and accessibility labels.
+- Stop browser reception and clear readings when the local starter stops; restarting reconnects with a fresh history.
 
 ## 0.7.0 — Standalone desktop installers
 

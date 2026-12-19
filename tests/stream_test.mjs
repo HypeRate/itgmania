@@ -117,3 +117,62 @@ test('reconnect after rejection, join timeout, and transport failure with backof
   f.setTime(18_000); f.client.tick(); assert.equal(f.sockets.length,3);
   f.sockets[2].onerror(); assert.equal(f.client.state,'offline');
 });
+
+test('overlay stops reception when its local starter stops and resumes with a fresh history', async t => {
+  const elements = new Map(), timers = new Map(), sockets = [];
+  let online = true;
+  const globals = {
+    document: { getElementById(id) {
+      if (!elements.has(id)) elements.set(id, { textContent:'', dataset:{}, style:{},
+        setAttribute(name, value) { this[name] = value; } });
+      return elements.get(id);
+    } },
+    location: { pathname:'/overlay' }, innerWidth:1080, innerHeight:360,
+    performance: { now:() => 1000 },
+    addEventListener() {},
+    setInterval(callback, period) { timers.set(period, callback); return period; },
+    clearInterval() {},
+    fetch: async () => {
+      if (!online) throw new Error('Starter stopped');
+      return {ok:true, json:async () => ({id:'ExampleHR',apiKey:'test-only'})};
+    },
+    WebSocket: class {
+      constructor() { sockets.push(this); }
+      send() {}
+      close() { this.closed = true; }
+    },
+  };
+  const descriptors = new Map(Object.keys(globals).map(key => [key, Object.getOwnPropertyDescriptor(globalThis,key)]));
+  t.after(() => {
+    for (const [key, descriptor] of descriptors) {
+      if (descriptor) Object.defineProperty(globalThis,key,descriptor);
+      else delete globalThis[key];
+    }
+  });
+  for (const [key, value] of Object.entries(globals)) {
+    Object.defineProperty(globalThis,key,{value,configurable:true,writable:true});
+  }
+  await import('../stream/overlay.mjs?starter-lifecycle-test');
+  const tick = timers.get(250), configure = timers.get(3000);
+  tick(); sockets[0].onopen();
+  sockets[0].onmessage({data:JSON.stringify({topic:'hr:ExampleHR',event:'hr_update',payload:{hr:120}})});
+  tick();
+  assert.equal(elements.get('status').textContent,'LIVE');
+  assert.equal(elements.get('bpm').textContent,120);
+  online = false;
+  await configure(); tick();
+  assert.equal(sockets[0].closed,true);
+  assert.equal(elements.get('bpm').textContent,'—');
+  assert.equal(elements.get('status').textContent,'STARTER OFFLINE');
+  sockets[0].onmessage({data:JSON.stringify({topic:'hr:ExampleHR',event:'hr_update',payload:{hr:150}})});
+  await configure(); tick();
+  assert.equal(sockets.length,1);
+  assert.equal(elements.get('bpm').textContent,'—');
+  online = true;
+  await configure(); tick(); sockets[1].onopen();
+  sockets[1].onmessage({data:JSON.stringify({topic:'hr:ExampleHR',event:'hr_update',payload:{hr:130}})});
+  tick();
+  assert.equal(elements.get('status').textContent,'LIVE');
+  assert.equal(elements.get('bpm').textContent,130);
+  assert.equal(elements.get('delta').textContent,'—');
+});
