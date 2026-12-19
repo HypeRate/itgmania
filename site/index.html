@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HypeRate for ITGmania — Every step. Every heartbeat.</title>
+  <meta name="description" content="Bring live heart rate to ITGmania and Simply Love. A customizable in-game banner, 60-second history and optional OBS pulse band. Free installers for Windows, Mac and Linux. No Python required.">
+  <meta name="theme-color" content="#101121">
+  <link rel="canonical" href="https://itgmania.hyperate.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Every step. Every heartbeat. — HypeRate for ITGmania">
+  <meta property="og:description" content="Show the effort behind the score. Live heart rate for ITGmania, with a 60-second history and a pulse band for your stream.">
+  <meta property="og:url" content="https://itgmania.hyperate.io/">
+  <meta property="og:image" content="https://itgmania.hyperate.io/assets/images/itgmania-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/heart.svg">
+  <link rel="preload" href="assets/fonts/lilita-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="svg-defs" aria-hidden="true"><defs><symbol id="heart" viewBox="0 0 32 30"><path d="M16 28 3 15C-6 5 7-5 16 5 25-5 38 5 29 15Z"/></symbol><symbol id="arrow" viewBox="0 0 80 80"><path d="M4 35 35 4h10l31 31-14 14-13-13v40H31V36L18 49Z"/></symbol></defs></svg>
+<header class="topbar wrap">
+  <a class="brand" href="#" aria-label="HypeRate for ITGmania home"><svg><use href="#heart"/></svg><span>HypeRate<span class="brand-game"> × ITGmania</span></span></a>
+  <nav aria-label="Main navigation"><a href="#experience">The addon</a><a href="#install">Get started</a><a href="https://github.com/HypeRate/itgmania">GitHub</a><a class="nav-download" href="#downloads">Download</a></nav>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">HypeRate for ITGmania + Simply Love</p>
+      <h1>Every step.<br><span>Every heartbeat.</span></h1>
+      <p class="lead">The score shows how you played.<br>Your heart shows what it took.</p>
+      <p class="intro">Put your live pulse above the dance floor — and let viewers see the effort behind every stream, climb and last-second clear.</p>
+      <div class="actions"><a class="button primary" href="#downloads">Get the free addon</a><a class="button secondary" href="#experience">Try the pulse demo</a></div>
+      <p class="fine">Windows · macOS · Linux <span> / </span> No Python installation needed</p>
+    </div>
+    <div class="arcade" aria-label="Illustration of the addon with sample heart rate data">
+      <div class="cabinet-top"><span>FEEL THE RHYTHM</span><span class="sample-tag">SAMPLE DATA</span></div>
+      <div class="cabinet-band"><svg class="heart"><use href="#heart"/></svg><strong>154</strong><span>BPM</span><span class="cabinet-change">+23 <small>/ 30 S</small></span><svg class="mini-trace" viewBox="0 0 180 38" aria-hidden="true"><path d="M2 32 24 31 40 26 58 28 75 20 94 18 115 19 132 10 151 12 178 4"/></svg></div>
+      <div class="lanes" aria-hidden="true"><div class="receptors"><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg><svg><use href="#arrow"/></svg></div><div class="falling n1"><svg><use href="#arrow"/></svg></div><div class="falling n2"><svg><use href="#arrow"/></svg></div><div class="falling n3"><svg><use href="#arrow"/></svg></div><div class="judgment">FANTASTIC!<span>KEEP IT GOING.</span></div></div>
+      <div class="cabinet-bottom"><span>LIVE PULSE. REAL EFFORT.</span><span>♥</span></div>
+      <div class="floating-label">Same rhythm.<br><strong>A whole other story.</strong></div>
+    </div>
+  </section>
+  <div class="ticker" aria-hidden="true"><div>LIVE BPM <b>♥</b> 60-SECOND HISTORY <b>♥</b> 30-SECOND CHANGE <b>♥</b> MADE FOR SIMPLY LOVE <b>♥</b> LIVE BPM <b>♥</b> 60-SECOND HISTORY <b>♥</b> 30-SECOND CHANGE</div></div>
+
+  <section class="section wrap demo-section" id="experience">
+    <div class="section-heading"><p class="eyebrow">More than a number</p><h2>Make the effort visible.</h2><p>Watch it build, hold steady, then come back down. A live reading tells you where you are. The history tells the story.</p></div>
+    <div class="scenario-controls" role="group" aria-label="Choose a sample pulse scenario"><button type="button" data-scenario="warmup" aria-pressed="false">Warming up</button><button type="button" data-scenario="climb" aria-pressed="true">In the groove</button><button type="button" data-scenario="recovery" aria-pressed="false">Catching your breath</button></div>
+    <div class="pulse-demo">
+      <div class="demo-title"><span>HEART RATE</span><span class="sample-tag">INTERACTIVE DEMO · SAMPLE DATA</span></div>
+      <div class="demo-reading"><svg class="heart" aria-hidden="true"><use href="#heart"/></svg><strong id="demo-bpm">154</strong><span>BPM</span></div>
+      <div class="demo-change"><strong id="demo-delta">+23 <small>BPM</small></strong><span>CHANGE / 30 S</span><p id="demo-context">Building through the stream.</p></div>
+      <div class="demo-history"><div><span>HISTORY / 60 S</span><span id="demo-range">110–170 BPM</span></div><svg id="history-chart" viewBox="0 0 600 125" role="img" aria-labelledby="chart-title"><title id="chart-title">Simulated heart rate rising over the last 60 seconds</title><path class="chart-grid" d="M0 25H600M0 65H600M0 105H600M150 0V125M300 0V125M450 0V125"/><path id="chart-fill" class="chart-fill"/><path id="chart-line" class="chart-line"/></svg><div class="chart-times"><span>60 seconds ago</span><span>Now</span></div></div>
+    </div>
+    <p class="demo-note">Illustrative readings only. In the addon, the comparison appears after 30 seconds of reception. Missing readings leave gaps.</p>
+    <div class="feature-notes"><article><span class="feature-icon pink">♥</span><h3>Your pulse. Right there.</h3><p>Live BPM and an honest connection status. If the signal stops, the number disappears after 15 seconds.</p></article><article><span class="feature-icon cyan">60s</span><h3>See the whole push.</h3><p>A rolling 60-second history and the change over 30 seconds add context to the current reading.</p></article><article><span class="feature-icon lime">F9</span><h3>Fits your setup.</h3><p>Adjust banner height and left inset. Prefer a smaller display? Switch to the compact HUD and position it by screen.</p></article></div>
+  </section>
+
+  <section class="in-game section" id="in-game"><div class="wrap"><div class="section-heading"><p class="eyebrow">At home in Simply Love</p><h2>A small band.<br>A big part of the story.</h2><p>The two-line banner sits above the game, using the theme’s own font. Your playfield stays clear and keeps its full width.</p></div><figure class="game-frame"><img src="assets/images/itgmania-banner.png" alt="The HypeRate two-line banner above ITGmania’s Simply Love menu, showing labelled demo readings" width="2560" height="1536" loading="lazy"><figcaption>Actual addon screenshot · simulated readings · ITGmania 1.3.0 / Simply Love 5.9.0</figcaption></figure><div class="inline-callout"><p><kbd>F8</kbd> Your HypeRate ID</p><p><kbd>F9</kbd> Your layout</p><a href="https://github.com/HypeRate/itgmania#make-it-fit-your-layout">All display controls</a></div></div></section>
+
+  <section class="section wrap stream-section"><div class="stream-visual" role="img" aria-label="Illustrated stream layout: foot camera, optional pulse band, then game capture"><div class="camera-placeholder"><svg viewBox="0 0 340 160" aria-hidden="true"><path class="pad" d="m85 14 170 0 65 130H20Z"/><path class="pad-line" d="M140 14 117 144M198 14 224 144M64 57H278M42 100H299"/><path class="shoe" d="M109 65q3-15 17-11l29 31q9 15-3 21l-55 2q-15-6-4-17Z"/><path class="shoe other" d="M221 26q14-5 20 7l12 40q0 12-15 12l-38-25q-8-10 5-16Z"/></svg><span>YOUR FOOT CAMERA</span></div><div class="stream-band"><svg class="heart"><use href="#heart"/></svg><strong>154 <small>BPM</small></strong><span>+23 / 30 S</span><svg viewBox="0 0 180 38" aria-hidden="true"><path d="M0 33 25 29 40 31 60 22 85 25 110 16 130 17 155 9 180 4"/></svg></div><div class="stream-game"><div class="tiny-arrows" aria-hidden="true">← ↓ ↑ →</div><span>YOUR GAME CAPTURE</span></div><span class="mock-label">ILLUSTRATED OBS LAYOUT · SAMPLE DATA</span></div><div><p class="eyebrow">For the people watching</p><h2>Put the pulse<br>in the picture.</h2><p class="section-text">An optional OBS browser band sits between your foot camera and game capture. Feet, pulse, playfield — viewers can follow the whole effort.</p><p class="section-text">Start it from the desktop app and add the local URL as a browser source. The same saved HypeRate ID works here, too.</p><a class="text-link" href="https://github.com/HypeRate/itgmania#optional-obs-pulse-band">Set up the OBS band</a><p class="fine">The in-game addon runs on its own. Keep the desktop app open only when using the separate OBS band.</p></div></section>
+
+  <section class="section install-section" id="install"><div class="wrap"><div class="section-heading"><p class="eyebrow">One ID. You’re in.</p><h2>From download to dance floor.</h2><p>No Python, pip or terminal. The desktop app handles installation and updates.</p></div><div class="steps"><article><span class="step-number">01</span><h3>Get your pulse live</h3><p>Connect your watch or chest strap to <a href="https://www.hyperate.io">HypeRate</a> and start broadcasting. Keep your HypeRate device/session ID handy.</p></article><article><span class="step-number">02</span><h3>Install the addon</h3><p>Start ITGmania once, then quit it. Open the installer, select your game folder and choose <strong>Install / Update</strong>.</p></article><article><span class="step-number">03</span><h3>Enter your ID</h3><p>Open ITGmania and press <kbd>F8</kbd> in the main menu. Enter your ID and press Enter. The banner shows <strong>Live</strong> when readings arrive.</p></article></div><div class="requirements"><strong>Before you start</strong><p>Built and tested with <a href="https://www.itgmania.com/">ITGmania 1.3.0</a> and <a href="https://github.com/Simply-Love/Simply-Love-SM5">Simply Love 5.9.0</a>. Other themes and StepMania engines are not currently supported.</p></div></div></section>
+
+  <section class="section wrap downloads" id="downloads"><div class="section-heading"><p class="eyebrow">Ready when you are</p><h2>Your next session,<br>with a heartbeat.</h2><p>Free and open source. Pick your system and open the installer.</p></div><div class="download-grid">
+    <article data-platform="windows"><span class="os-icon" aria-hidden="true">⊞</span><h3>Windows</h3><p>Windows x64</p><a class="button primary download-link" data-asset="Windows-x64.exe" href="https://github.com/HypeRate/itgmania/releases/download/v0.7.1/HypeRate-ITGmania-v0.7.1-Windows-x64.exe">Download .exe</a><p class="download-note">Open the EXE to install.<br>The app is unsigned.</p></article>
+    <article data-platform="mac"><span class="os-icon" aria-hidden="true">⌘</span><h3>macOS</h3><p>Apple Silicon or Intel</p><a class="button primary download-link" data-asset="macOS-arm64.dmg" href="https://github.com/HypeRate/itgmania/releases/download/v0.7.1/HypeRate-ITGmania-v0.7.1-macOS-arm64.dmg">Download for Apple Silicon</a><a class="intel-link download-link" data-asset="macOS-x64.dmg" href="https://github.com/HypeRate/itgmania/releases/download/v0.7.1/HypeRate-ITGmania-v0.7.1-macOS-x64.dmg">Download for Intel</a><p class="download-note">Drag the app to Applications.<br><a href="https://support.apple.com/en-us/102445">First-launch approval may be needed.</a></p></article>
+    <article data-platform="linux"><span class="os-icon linux-icon" aria-hidden="true">&gt;_</span><h3>Linux</h3><p>x86_64 · glibc 2.35+</p><a class="button primary download-link" data-asset="Linux-x86_64.AppImage" href="https://github.com/HypeRate/itgmania/releases/download/v0.7.1/HypeRate-ITGmania-v0.7.1-Linux-x86_64.AppImage">Download .AppImage</a><p class="download-note">Allow execution, then open.<br>Requires X11 or XWayland.</p></article>
+  </div><p class="release-note"><span id="release-version">v0.7.1</span> · <a href="https://github.com/HypeRate/itgmania/releases/latest">Release notes & all downloads</a> · <a href="https://github.com/HypeRate/itgmania#optional-sourcescript-installation-requires-python-39">Manual / source installation</a></p><details class="platform-help"><summary>Need help opening the installer?</summary><p><strong>Mac:</strong> The app is ad-hoc signed and not Apple-notarized. Follow <a href="https://support.apple.com/en-us/102445">Apple’s Privacy & Security instructions</a> if macOS asks for approval. <strong>Linux:</strong> Enable “Allow executing as a program” in file properties. If FUSE is unavailable, see the <a href="https://github.com/HypeRate/itgmania#first-launch-and-platform-notes">extraction fallback</a>. <strong>Windows:</strong> The current installer does not have a publisher signature.</p></details></section>
+
+  <section class="section wrap faq"><div><p class="eyebrow">Good to know</p><h2>A few questions.</h2><p>Stuck on a step? Find us on <a href="https://discord.gg/wQZu5HunUF">Discord</a> or <a href="https://github.com/HypeRate/itgmania/issues/new/choose">report an issue</a>.</p></div><div class="faq-list">
+    <details><summary>Do I need a special heart-rate sensor?</summary><p>You need a device supported by HypeRate and an active broadcast. Check <a href="https://www.hyperate.io">HypeRate</a> for compatible watches and chest straps. Enter the device/session ID, not your display name.</p></details>
+    <details><summary>Do I need an API key or Python?</summary><p>No. The application key and the installer runtime are bundled. You only enter your HypeRate ID. Developers can still use the optional source installation.</p></details>
+    <details><summary>Does this work with every theme or StepMania?</summary><p>Currently it is built for ITGmania’s networking API and Simply Love’s module system, with ITGmania 1.3.0 and Simply Love 5.9.0 tested. Other engines and themes need separate support.</p></details>
+    <details><summary>Why isn’t my pulse showing?</summary><p>Make sure HypeRate is broadcasting, then press F8 and check the case-sensitive ID. Some keyboards need Fn + F8. Waiting means the connection is open but no recent pulse has arrived. Readings older than 15 seconds are hidden.</p></details>
+    <details><summary>Is this the song’s BPM or an effort zone?</summary><p>It is your measured heart rate, in beats per minute. The 30-second change and history show how it changes over time. The addon does not assign fitness zones or make medical assessments.</p></details>
+    <details><summary>Does it record my heart rate?</summary><p>The addon keeps a short rolling history in memory for the display; it does not save a heart-rate recording. Your HypeRate ID and layout settings are saved locally. Reloading the OBS browser source starts its history again.</p></details>
+    <details><summary>How do I update or uninstall it?</summary><p>Quit ITGmania and open the latest installer for the same game folder. Choose Install / Update or Uninstall. Updates retain your ID and layout; existing files are backed up. <a href="https://github.com/HypeRate/itgmania#updating-and-uninstalling">Read the full instructions.</a></p></details>
+  </div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-top"><a class="brand" href="https://www.hyperate.io"><svg><use href="#heart"/></svg><span>HypeRate</span></a><p>Let your heart join the game.</p><div><a href="https://www.hyperate.io">HypeRate</a><a href="https://discord.gg/wQZu5HunUF">Discord</a><a href="https://github.com/HypeRate/itgmania">GitHub</a></div></div><div class="footer-bottom"><p>© <span id="year">2026</span> HypeRate · Addon source under the MIT license.<br>ITGmania and Simply Love belong to their respective contributors. Game artwork and in-game fonts belong to their respective owners.</p><div><a href="https://www.iubenda.com/privacy-policy/74477999">Imprint / Privacy</a><a href="https://www.iubenda.com/terms-and-conditions/74477999">Terms</a><a href="https://www.iubenda.com/privacy-policy/74477999/cookie-policy">Cookies</a></div></div></div></footer>
+</body>
+</html>

@@ -4,7 +4,7 @@
 
 A standalone [Simply Love](https://github.com/Simply-Love/Simply-Love-SM5) module for [ITGmania](https://www.itgmania.com/), with a compact two-line heart-rate banner, a 60-second history, and the change over the last 30 seconds. Enter your HypeRate ID and start playing.
 
-[Download the latest release](https://github.com/HypeRate/itgmania/releases/latest) · [Deutsch](docs/README.de.md) · [Report a bug](https://github.com/HypeRate/itgmania/issues/new/choose)
+[Website](https://itgmania.hyperate.io/) · [Download the latest release](https://github.com/HypeRate/itgmania/releases/latest) · [Deutsch](docs/README.de.md) · [Report a bug](https://github.com/HypeRate/itgmania/issues/new/choose)
 
 ![HypeRate's two-line banner above ITGmania's Simply Love menu, using simulated readings](docs/images/itgmania-banner.png)
 
