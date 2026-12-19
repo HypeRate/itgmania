@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 
-VERSION = "0.7.0"
+VERSION = "0.7.1"
 
 
 def asset_root():

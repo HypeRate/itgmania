@@ -78,7 +78,7 @@ def build(output, work):
         args += ["--onefile", "--icon", str(work / "hyperate.ico")]
     elif sys.platform == "darwin":
         args += ["--onedir", "--icon", str(work / "hyperate.icns"),
-                 "--osx-bundle-identifier", "io.hyperate.itgmania", "--codesign-identity", "-"]
+                 "--osx-bundle-identifier", "io.hyperate.itgmania"]
     else:
         args += ["--onedir", "--icon", str(work / "hyperate.png")]
     args += [str(ROOT / "tools/desktop.py")]
@@ -91,6 +91,13 @@ def build(output, work):
     elif sys.platform == "darwin":
         arch = "arm64" if platform.machine() == "arm64" else "x64"
         app = binaries / "HypeRate ITGmania.app"
+        # With no Developer ID certificate configured, use PyInstaller's default
+        # ad-hoc signing. Explicit --codesign-identity '-' incorrectly enables
+        # hardened runtime, which requires an Apple-issued identity/Team ID.
+        signature = subprocess.run(["codesign", "-dv", "--verbose=4", str(app)],
+                                   check=True, capture_output=True, text=True).stderr
+        if "Signature=adhoc" not in signature or "(adhoc,runtime)" in signature:
+            raise ValueError("Expected default ad-hoc signing without Developer ID runtime options")
         stage = work / "dmg"
         stage.mkdir()
         shutil.copytree(app, stage / app.name, symlinks=True)

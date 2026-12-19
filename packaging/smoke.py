@@ -12,7 +12,10 @@ args = parser.parse_args()
 build = json.loads((args.output / "build-result.json").read_text(encoding="utf-8"))
 report = args.output.resolve() / "self-test.json"
 command = [build["executable"], "--self-test", "--report", str(report)]
-if sys.platform.startswith("linux"):
+if sys.platform == "darwin":
+    app = Path(build["executable"]).parents[2]
+    command = ["/usr/bin/open", "-n", "-W", str(app), "--args", "--self-test", "--report", str(report)]
+elif sys.platform.startswith("linux"):
     command = ["xvfb-run", "-a", *command]
 result = subprocess.run(command, env={**os.environ, "APPIMAGE_EXTRACT_AND_RUN":"1"}, timeout=180)
 if not report.is_file():
