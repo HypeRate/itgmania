@@ -1,4 +1,4 @@
-# HypeRate für ITGmania · v0.7.0
+# HypeRate für ITGmania · v0.7.1
 
 Live-Herzfrequenz als eigenständiges Lua-Modul für **Simply Love 5.9 / ITGmania 1.3 oder neuer**. Nutzer geben nur ihre HypeRate-ID ein. Der Anwendungsschlüssel ist bereits enthalten. Das Spiel zeigt eine eigene Banderole mit großem Puls in der Simply-Love-Schrift „Wendy“, Empfangsstatus, 30-Sekunden-Änderung und 60-Sekunden-Verlauf. Das Spielmodul braucht kein Begleitprogramm, keinen Engine-Build und keine Änderungen an bestehenden Theme-Skripten. Optional enthält das Paket ein weiteres Pulsband als separate Browserquelle für Aufnahme und Stream.
 

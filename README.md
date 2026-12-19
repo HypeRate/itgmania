@@ -77,7 +77,7 @@ The graphical installer detects an existing portable marker when you select the 
 <details>
 <summary>Optional source/script installation (requires Python 3.9+)</summary>
 
-The `HypeRate-ITGmania-v0.7.0.zip` source package retains the original script starters for developers and existing workflows:
+The `HypeRate-ITGmania-v0.7.1.zip` source package retains the original script starters for developers and existing workflows:
 
 | System | Install | Uninstall | Optional OBS server |
 | --- | --- | --- | --- |

@@ -51,6 +51,11 @@ Pull-request and branch builds have read-only repository permissions.
 ## Signing and compatibility
 
 - macOS bundles receive an ad-hoc signature, verified by `codesign --verify`.
+  Use PyInstaller's default signing mode: explicitly passing
+  `--codesign-identity -` also enables runtime options that require an
+  Apple-issued Developer ID and can prevent the embedded Python from loading.
+  The build checks for that incompatible flag combination, and the smoke test
+  launches the `.app` through LaunchServices (`open -W`), as Finder would.
   Developer ID signing/notarization is not configured. Gatekeeper can require
   explicit approval when opening a downloaded app.
 - Windows EXEs do not have an Authenticode publisher signature; SmartScreen

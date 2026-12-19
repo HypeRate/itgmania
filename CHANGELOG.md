@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1 — Mac launch fix
+
+- Use PyInstaller's supported default ad-hoc signing mode for Mac builds. The explicit `--codesign-identity -` option in 0.7.0 enabled incompatible Developer ID runtime options and could block the embedded Python library on launch.
+- Check the Mac signature mode during packaging and test the app through LaunchServices, matching normal Finder launches.
+- Update OBS setup/recovery messages for the standalone application.
+
 ## 0.7.0 — Standalone desktop installers
 
 - Graphical installer with game/data-folder selection, install/update, uninstall and optional OBS server controls.

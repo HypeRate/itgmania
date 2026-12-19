@@ -27,7 +27,7 @@ function render() {
   if (point) { $('last-point').setAttribute('cx', point.x); $('last-point').setAttribute('cy', point.y); }
   $('range').textContent = plot.low === null ? '—' : `${plot.low}–${plot.high} bpm`;
   $('hint').textContent = demo ? 'Nur Beispieldaten · keine Live-Verbindung'
-    : configError ? 'Stream-Overlay macOS.command starten'
+    : configError ? 'HypeRate-Installer öffnen und OBS-Pulsband starten'
     : state === 'setup' ? 'ID im Spiel mit F8 eingeben'
     : state === 'live' ? 'Pulsverlauf · Skala passt sich an'
     : state === 'stale' ? 'Seit 15 s keine neue Messung'
