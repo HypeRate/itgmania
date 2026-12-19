@@ -4,9 +4,11 @@ from pathlib import Path
 import tempfile
 import threading
 import unittest
+import sys
 from http.client import HTTPConnection
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
 spec = importlib.util.spec_from_file_location("stream_server", ROOT / "tools/stream_server.py")
 stream = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(stream)

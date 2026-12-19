@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 — Cross-platform installers
+
+- Install, uninstall and optional OBS starters for Windows, macOS and Linux.
+- Standard user-data paths and existing portable installations, with explicit path overrides and interactive selection.
+- Shared path detection for the addon installer and OBS helper; Python 3.9+ with no pip dependencies.
+- Retained backups, personal settings, local-change protection, plus Windows junction checks.
+- Automated installer/HTTP checks on all three platforms, and updated English/German installation guides.
+
 ## 0.5.0 — Initial public release
 
 - Two-line in-game heart-rate banner using Simply Love's Wendy typography.

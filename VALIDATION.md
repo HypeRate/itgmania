@@ -7,7 +7,7 @@ Version 0.5.0 was exercised on macOS with ITGmania 1.3.0 and Simply Love 5.9.0.
 - **24 client/compact-layout checks:** ID validation, correct-channel filtering, rejected or malformed readings, subscription status, stale data, keepalive, reconnect/backoff, callback lifetime, timeouts, aspect ratios, migration, and context-specific positions.
 - **Module lifecycle/input checks:** persistent SystemLayer initialization, command-name collisions, ID entry, native input isolation during editing, save/cancel, banner height/inset, mode switching, and restoration of foreign actor wrappers.
 - **History/banner checks:** 30-second warm-up, positive/negative change, interpolation for irregular updates, gaps, stale data, bounded memory, settings migration, and non-overlapping layout at 4:3 through ultrawide aspect ratios.
-- **13 Python tests:** installer backups and upgrades, uninstall, preference preservation, symlink/local-change handling, local HTTP routes, ID changes, missing configuration, and host/origin restrictions.
+- **23 Python tests:** installer backups and upgrades, uninstall, preference preservation, symlink/local-change handling, platform-specific defaults, portable layouts, ambiguous discovery, process checks, local HTTP routes, ID changes, missing configuration, and host/origin restrictions.
 - **10 JavaScript tests:** stream history/delta, gaps, stale readings, memory bounds, graph range, subscription protocol, keepalive, reconnect, and ID changes.
 
 All tests use synthetic IDs/readings or temporary directories. No live HypeRate device is needed for CI.
@@ -22,7 +22,7 @@ Public documentation screenshots use simulated readings, not recorded personal h
 
 ## Limits
 
-- macOS is the only platform tested on-device. Windows/Linux instructions are manual and unverified.
+- macOS is the only platform tested with the actual game. Version 0.6.0 adds Windows/Linux installers and OBS starters; automated Python tests run on Windows, macOS and Linux with Python 3.9 and 3.12. This does not constitute on-device gameplay validation on Windows/Linux.
 - Designed for Simply Love's module system, not arbitrary themes or stock StepMania.
 - A single device/channel per addon instance; no per-song statistics or saved pulse history.
 - The banner reserves vertical space by fitting the game vertically below it. Full width is retained.

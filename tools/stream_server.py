@@ -8,9 +8,13 @@ import re
 from socketserver import TCPServer
 from urllib.parse import urlsplit
 import webbrowser
+try:
+    from .itg_paths import resolve_layout
+except ImportError:
+    from itg_paths import resolve_layout
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 ASSETS = {
     "/overlay": ("overlay.html", "text/html; charset=utf-8"),
     "/preview": ("overlay.html", "text/html; charset=utf-8"),
@@ -102,17 +106,20 @@ def handler_for(data_dir, config_path, asset_dir):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8123)
-    parser.add_argument("--data-dir", type=Path, default=Path.home() / "Library/Application Support/ITGmania")
+    parser.add_argument("--data-dir", type=Path, help="Data folder containing Save/Preferences.ini")
+    parser.add_argument("--game-dir", type=Path, help="Game folder (also detects Portable.ini)")
+    parser.add_argument("--interactive", action="store_true", help="Ask for folders if needed")
     parser.add_argument("--no-open", action="store_true", help="Do not open the setup page")
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error("Port must be between 1024 and 65535")
     try:
-        read_session(args.data_dir, ROOT / "addon/Modules/HypeRate/config.lua")
+        data_dir, _ = resolve_layout(args.data_dir, args.game_dir, interactive=args.interactive, need_theme=False)
+        read_session(data_dir, ROOT / "addon/Modules/HypeRate/config.lua")
         server = LocalHTTPServer(("127.0.0.1", args.port), handler_for(
-            args.data_dir, ROOT / "addon/Modules/HypeRate/config.lua", ROOT / "stream"))
-    except (OSError, ValueError):
-        parser.exit(1, "Pulsband konnte nicht starten. Paket vollständig entpacken und prüfen, ob Port bereits belegt ist.\n")
+            data_dir, ROOT / "addon/Modules/HypeRate/config.lua", ROOT / "stream"))
+    except (OSError, ValueError) as error:
+        parser.exit(1, "HypeRate: " + str(error) + "\n")
     url = f"http://127.0.0.1:{args.port}"
     print(f"HypeRate Pulsband {VERSION}\nEinrichtung: {url}/\nOBS-Browserquelle: {url}/overlay\nGröße: 1080 x 360\nZum Stoppen Ctrl+C drücken.", flush=True)
     if not args.no_open:

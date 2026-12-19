@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the module into ITGmania's macOS user overlay, never the app bundle."""
+"""Install or remove HypeRate on Windows, macOS and Linux (Python 3.9+)."""
 import argparse
 import hashlib
 import json
@@ -7,9 +7,14 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import subprocess
 import sys
 from datetime import datetime
+try:
+    from .itg_paths import has_theme, resources, resolve_layout
+except ImportError:
+    from itg_paths import has_theme, resources, resolve_layout
 
 HOST = "app.hyperate.io"
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,29 +73,43 @@ def update_hosts(data, remove=False):
 
 
 def running():
-    return subprocess.run(["pgrep", "-x", "ITGmania"], stdout=subprocess.DEVNULL,
-                          stderr=subprocess.DEVNULL).returncode == 0
+    if sys.platform == "win32":
+        result = subprocess.run(["tasklist", "/FI", "IMAGENAME eq ITGmania.exe", "/FO", "CSV", "/NH"],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+        return b'"itgmania.exe"' in result.stdout.lower()
+    result = subprocess.run(["pgrep", "-ix", "itgmania"], stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL)
+    if result.returncode not in (0, 1):
+        raise ValueError("Could not check running games. Install pgrep and try again.")
+    return result.returncode == 0
 
 
 def reject_symlinks(target, data_dir):
     target.relative_to(data_dir)
     candidate = target
     while candidate != data_dir:
-        if candidate.is_symlink():
-            raise ValueError("Refusing to modify through a symlink: " + str(candidate))
+        try:
+            attributes = getattr(candidate.lstat(), "st_file_attributes", 0)
+        except FileNotFoundError:
+            attributes = 0
+        if candidate.is_symlink() or attributes & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0):
+            raise ValueError("Refusing to modify through a symlink/junction: " + str(candidate))
         candidate = candidate.parent
 
 
-def install(data_dir, app):
+def install(data_dir, app=None):
     prefs = data_dir / "Save/Preferences.ini"
     if not prefs.is_file():
         raise ValueError("Run ITGmania once first; Preferences.ini is missing")
-    bundled = app / "Contents/Resources/Themes/Simply Love"
-    if not (bundled / "Modules/README.md").is_file():
-        raise ValueError("Simply Love with module support was not found in the app")
+    if not has_theme(data_dir) and (app is None or not has_theme(resources(app))):
+        raise ValueError("Simply Love with module support was not found; check --game-dir")
     overlay = data_dir / "Themes/Simply Love"
     metadata = data_dir / "Save/HypeRateAddonInstall.json"
-    old = json.loads(metadata.read_text()) if metadata.exists() else {}
+    for path in (prefs, metadata, data_dir / "Save/HypeRate.json", data_dir / "Save/HypeRateAddonBackups"):
+        reject_symlinks(path, data_dir)
+    old = json.loads(metadata.read_text(encoding="utf-8")) if metadata.exists() else {}
+    if not isinstance(old, dict) or not isinstance(old.get("files", {}), dict):
+        raise ValueError("Invalid installation manifest; restore it from a backup")
     previous = old.get("files", {})
     for relative in MODULE_FILES:
         source, target = ROOT / "addon" / relative, overlay / relative
@@ -128,7 +147,11 @@ def uninstall(data_dir):
     metadata = data_dir / "Save/HypeRateAddonInstall.json"
     if not metadata.is_file():
         raise ValueError("No installation manifest found; see manual uninstall in README.md")
-    manifest = json.loads(metadata.read_text())
+    for path in (metadata, data_dir / "Save/Preferences.ini", data_dir / "Save/HypeRateAddonBackups"):
+        reject_symlinks(path, data_dir)
+    manifest = json.loads(metadata.read_text(encoding="utf-8"))
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("files", {}), dict):
+        raise ValueError("Invalid installation manifest; restore it from a backup")
     overlay = data_dir / "Themes/Simply Love"
     # Only remove files with our exact known names, never arbitrary manifest paths.
     for relative in MODULE_FILES:
@@ -137,6 +160,7 @@ def uninstall(data_dir):
         if target.exists() and sha(target) != manifest.get("files", {}).get(relative):
             raise ValueError("Locally modified file; back it up first: " + str(target))
     prefs = data_dir / "Save/Preferences.ini"
+    updated = update_hosts(prefs.read_bytes(), remove=True)[0] if manifest.get("addedHost") else None
     backup = data_dir / "Save/HypeRateAddonBackups" / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     backup.mkdir(parents=True)
     shutil.copy2(prefs, backup / "Preferences.ini")
@@ -146,8 +170,7 @@ def uninstall(data_dir):
             dest = backup / relative
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(target), str(dest))
-    if manifest.get("addedHost"):
-        updated, _ = update_hosts(prefs.read_bytes(), remove=True)
+    if updated is not None:
         atomic_write(prefs, updated)
     shutil.move(str(metadata), str(backup / metadata.name))
     print("Uninstalled. Your ID and layout remain in Save/HypeRate.json.")
@@ -157,20 +180,22 @@ def uninstall(data_dir):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("install", "uninstall"), nargs="?", default="install")
-    parser.add_argument("--data-dir", type=Path)
-    parser.add_argument("--app", type=Path, default=Path("/Applications/ITGmania.app"))
+    parser.add_argument("--data-dir", type=Path, help="Data folder containing Save/Preferences.ini")
+    parser.add_argument("--game-dir", "--app", dest="game_dir", type=Path,
+                        help="Game folder containing Themes, or macOS ITGmania.app")
+    parser.add_argument("--interactive", action="store_true", help="Ask for folders when auto-detection is inconclusive")
     args = parser.parse_args()
-    if sys.platform != "darwin":
-        parser.error("The installer supports macOS. Use the manual instructions on Windows/Linux.")
-    if running():
-        parser.error("Close ITGmania before installing or uninstalling.")
-    data_dir = args.data_dir or Path.home() / "Library/Application Support/ITGmania"
     try:
+        if running():
+            raise ValueError("Close ITGmania before installing or uninstalling.")
+        data_dir, game = resolve_layout(args.data_dir, args.game_dir, interactive=args.interactive,
+                                        need_theme=args.action == "install")
+        print("Data folder:", data_dir)
         if args.action == "install":
-            install(data_dir.resolve(), args.app.resolve())
+            install(data_dir, game)
         else:
-            uninstall(data_dir.resolve())
-    except (OSError, ValueError) as error:
+            uninstall(data_dir)
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, "HypeRate: " + str(error) + "\n")
 
 
