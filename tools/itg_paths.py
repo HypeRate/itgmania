@@ -46,7 +46,7 @@ def portable_data_dir(game):
 
 
 def game_candidates():
-    candidates = [Path(__file__).resolve().parents[2]]
+    candidates = [game_root(sys.executable).parent] if getattr(sys, "frozen", False) else [Path(__file__).resolve().parents[2]]
     if sys.platform == "darwin":
         candidates += [Path("/Applications/ITGmania.app"), Path.home() / "Applications/ITGmania.app"]
     elif sys.platform == "win32":

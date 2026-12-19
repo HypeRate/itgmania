@@ -10,11 +10,12 @@ from urllib.parse import urlsplit
 import webbrowser
 try:
     from .itg_paths import resolve_layout
+    from .runtime import asset_root, VERSION
 except ImportError:
     from itg_paths import resolve_layout
+    from runtime import asset_root, VERSION
 
-ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.6.0"
+ROOT = asset_root()
 ASSETS = {
     "/overlay": ("overlay.html", "text/html; charset=utf-8"),
     "/preview": ("overlay.html", "text/html; charset=utf-8"),

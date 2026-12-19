@@ -3,6 +3,7 @@
 from pathlib import Path
 import hashlib
 import zipfile
+from runtime import VERSION
 
 root = Path(__file__).resolve().parents[1]
 files = [*sorted((root / "addon").rglob("*.lua")), *sorted((root / "stream").glob("*")),
@@ -11,8 +12,8 @@ files = [*sorted((root / "addon").rglob("*.lua")), *sorted((root / "stream").glo
          root / "CONTRIBUTING.md", root / "SECURITY.md",
          *sorted(root.glob("*.command")), *sorted(root.glob("*.cmd")), *sorted(root.glob("*.sh")),
          root / "tools/windows.cmd", root / "tools/itg_paths.py", root / "tools/stream_server.py",
-         root / "tools/install.py", root / "tools/probe.mjs"]
-output = root / "dist/HypeRate-ITGmania-v0.6.0.zip"
+         root / "tools/install.py", root / "tools/runtime.py", root / "tools/desktop.py", root / "tools/probe.mjs"]
+output = root / f"dist/HypeRate-ITGmania-v{VERSION}.zip"
 output.parent.mkdir(exist_ok=True)
 with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
     for path in files:

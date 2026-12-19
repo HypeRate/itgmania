@@ -13,11 +13,13 @@ import sys
 from datetime import datetime
 try:
     from .itg_paths import has_theme, resources, resolve_layout
+    from .runtime import asset_root
 except ImportError:
     from itg_paths import has_theme, resources, resolve_layout
+    from runtime import asset_root
 
 HOST = "app.hyperate.io"
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = asset_root()
 MODULE_FILES = (
     "Modules/HypeRate.lua", "Modules/HypeRate/client.lua",
     "Modules/HypeRate/settings.lua", "Modules/HypeRate/config.lua",
@@ -75,7 +77,8 @@ def update_hosts(data, remove=False):
 def running():
     if sys.platform == "win32":
         result = subprocess.run(["tasklist", "/FI", "IMAGENAME eq ITGmania.exe", "/FO", "CSV", "/NH"],
-                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True,
+                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         return b'"itgmania.exe"' in result.stdout.lower()
     result = subprocess.run(["pgrep", "-ix", "itgmania"], stdout=subprocess.DEVNULL,
                             stderr=subprocess.DEVNULL)
