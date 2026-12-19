@@ -25,7 +25,7 @@ Je nach macOS-Tastatureinstellung ist zusätzlich die **Fn**-Taste nötig. Die I
 
 Standard-Datenordner: Windows `%APPDATA%\ITGmania`, macOS `~/Library/Application Support/ITGmania`, Linux `~/.itgmania`. Ein vorhandenes `Portable.ini` wird erkannt: Dann werden `Save` und `Themes` direkt im Spielordner verwendet, am Mac neben der `.app`. Der Installer legt selbst kein `Portable.ini` an. Portable Installationen müssen für den Benutzer beschreibbar sein; ohne Administratorrechte ausführen.
 
-Eigene Pfade lassen sich mit `--game-dir "/pfad/zum/spiel"` und optional `--data-dir "/pfad/zu/benutzerdaten"` angeben. Unter Windows `py -3` statt `python3` verwenden. Bei portablen Installationen den Spielordner bei Installation, Deinstallation und OBS-Start stets angeben oder im interaktiven Starter auswählen.
+Bei der Python-Skriptvariante lassen sich eigene Pfade mit `--game-dir "/pfad/zum/spiel"` und optional `--data-dir "/pfad/zu/benutzerdaten"` angeben. Unter Windows `py -3` statt `python3` verwenden. Bei portablen Installationen den Spielordner bei Installation, Deinstallation und OBS-Start stets angeben oder im interaktiven Starter auswählen.
 
 Der Installer legt sechs Lua-Dateien ab, hier am Beispiel macOS:
 
@@ -101,6 +101,8 @@ HttpAllowHosts=*.groovestats.com,*.itgmania.com,app.hyperate.io
 ```
 
 Eigene vorhandene Hosts zusätzlich beibehalten. Die Freigabe lässt sich absichtlich nicht aus dem Theme heraus ändern. Danach ITGmania neu starten und F8 drücken. Der Python-Installer unterstützt Windows, Linux und macOS einschließlich portabler Installationen. Automatische Tests prüfen Installation und lokalen HTTP-Dienst auf allen drei Systemen; der tatsächliche Spielbetrieb wurde bisher nur am Mac geprüft.
+
+![Desktop-Installer mit Beispielpfaden](images/desktop-installer.png)
 
 ## Deinstallation
 

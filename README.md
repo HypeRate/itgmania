@@ -51,6 +51,10 @@ This is not a generic StepMania addon or an addon for every ITGmania theme. The 
 
 Depending on your keyboard settings, use **Fn + F8/F9**. The ID is case-sensitive; enter the ID itself, not a complete widget URL.
 
+![Standalone HypeRate installer window with example game and data folders](docs/images/desktop-installer.png)
+
+*Installer screenshot from the isolated Linux preview, using example paths.*
+
 ### First launch and platform notes
 
 The Windows EXE is unsigned. Mac apps use an ad-hoc signature and are **not Apple-notarized**, so the system may require approval on first launch. Apple's [instructions for opening an unnotarized app](https://support.apple.com/en-us/102445) describe the Privacy & Security → Open Anyway action.
