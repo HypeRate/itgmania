@@ -10,6 +10,7 @@ files = [*sorted((root / "addon").rglob("*.lua")), *sorted((root / "stream").glo
          *sorted(p for p in (root / "docs").rglob("*") if p.is_file() and p.suffix in (".md", ".png")),
          root / "README.md", root / "LICENSE", root / "CHANGELOG.md", root / "VALIDATION.md",
          root / "CONTRIBUTING.md", root / "SECURITY.md",
+         *sorted(p for p in (root / "packaging").glob("*") if p.is_file() and p.suffix in (".md", ".py", ".txt")),
          *sorted(root.glob("*.command")), *sorted(root.glob("*.cmd")), *sorted(root.glob("*.sh")),
          root / "tools/windows.cmd", root / "tools/itg_paths.py", root / "tools/stream_server.py",
          root / "tools/install.py", root / "tools/runtime.py", root / "tools/desktop.py", root / "tools/probe.mjs"]

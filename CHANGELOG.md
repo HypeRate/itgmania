@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0 — Standalone desktop installers
+
+- Graphical installer with game/data-folder selection, install/update, uninstall and optional OBS server controls.
+- Bundled Python and Tcl/Tk: Windows x64 EXE, macOS Apple Silicon/Intel DMGs and Linux x86_64 AppImage.
+- Remembered installation locations, using the existing backups and settings-preservation logic.
+- Native GitHub Actions builds with frozen GUI, install/update/uninstall and HTTP asset self-tests.
+- Tagged releases upload all four tested native assets and a dedicated checksum file.
+- Ad-hoc Mac signatures; no Apple notarization or Windows publisher signature in these builds.
+
 ## 0.6.0 — Cross-platform installers
 
 - Install, uninstall and optional OBS starters for Windows, macOS and Linux.

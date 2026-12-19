@@ -26,7 +26,7 @@ A standalone [Simply Love](https://github.com/Simply-Love/Simply-Love-SM5) modul
 | --- | --- |
 | ITGmania | Tested with **1.3.0**; requires its networking API |
 | Theme | Tested with **Simply Love 5.9.0**, with module support |
-| Installer / optional OBS server | **Python 3.9+**, standard library only; Windows, macOS and Linux |
+| Desktop installer / optional OBS server | Standalone Windows, macOS and Linux downloads; **no Python installation needed** |
 | Platform validation | In-game checks on macOS; automated installer/HTTP checks on all three systems |
 | Heart-rate source | A HypeRate device/app actively broadcasting under your device/session ID |
 
@@ -34,22 +34,28 @@ This is not a generic StepMania addon or an addon for every ITGmania theme. The 
 
 ## Quick start
 
-1. Download and **extract the complete ZIP** from [Releases](https://github.com/HypeRate/itgmania/releases/latest).
-2. Install **Python 3.9 or newer** if needed, then start ITGmania once and **quit it**.
-3. Run the installer for your system:
+1. Download the standalone installer for your system from [Releases](https://github.com/HypeRate/itgmania/releases/latest):
 
-   | System | Install | Uninstall | Optional OBS server |
-   | --- | --- | --- | --- |
-   | Windows | `Install Windows.cmd` | `Uninstall Windows.cmd` | `Stream-Overlay Windows.cmd` |
-   | macOS | `Install macOS.command` | `Uninstall macOS.command` | `Stream-Overlay macOS.command` |
-   | Linux | `sh "Install Linux.sh"` | `sh "Uninstall Linux.sh"` | `sh "Stream-Overlay Linux.sh"` |
+   | System | Download | Open it |
+   | --- | --- | --- |
+   | Windows x64 | `…-Windows-x64.exe` | Double-click the EXE |
+   | Mac with Apple Silicon | `…-macOS-arm64.dmg` | Open the DMG, drag the app to Applications, then open it |
+   | Mac with Intel | `…-macOS-x64.dmg` | Open the DMG, drag the app to Applications, then open it |
+   | Linux x86_64 | `…-Linux-x86_64.AppImage` | Allow execution in the file's Properties, then double-click |
 
-4. The starter detects common installation folders. If it asks, enter your **ITGmania game folder containing `Themes`** (on macOS, the `.app`). For multiple detected games, select the one you actually use. It prints the selected data folder.
-5. Start ITGmania. Press **F8** in the main menu, enter your **HypeRate device/session ID**, and press **Enter**. Keep the HypeRate app/device broadcasting; the banner changes to **Live** when measurements arrive.
+2. Start ITGmania once, then **quit it**. In the HypeRate window, select your **ITGmania game folder containing `Themes`** (the `.app` on macOS). Common locations are detected automatically; an optional custom data-folder field supports other setups.
+3. Click **Install / Update**. The window shows the result and the backup location.
+4. Start ITGmania. Press **F8** in the main menu, enter your **HypeRate device/session ID**, and press **Enter**. Keep the HypeRate app/device broadcasting; the banner changes to **Live** when measurements arrive.
 
-On Windows, install Python from [python.org](https://www.python.org/downloads/windows/) with its launcher or PATH option enabled. On macOS, use [Python for macOS](https://www.python.org/downloads/macos/). On Linux, install `python3` and `pgrep` (usually the `procps` package) using your package manager. These are Python-based installers, not bundled standalone executables; no pip/npm packages are needed. Run them as your normal user.
+**Python and the graphical toolkit are bundled.** Users do not need Python, pip, npm or a terminal to install the addon. Run the installer as your normal user. The same application also offers **Uninstall** and **Start OBS pulse band**. It remembers your selected folders for later use.
 
 Depending on your keyboard settings, use **Fn + F8/F9**. The ID is case-sensitive; enter the ID itself, not a complete widget URL.
+
+### First launch and platform notes
+
+The Windows EXE is unsigned. Mac apps use an ad-hoc signature and are **not Apple-notarized**, so the system may require approval on first launch. Apple's [instructions for opening an unnotarized app](https://support.apple.com/en-us/102445) describe the Privacy & Security → Open Anyway action.
+
+Linux downloads target x86_64 desktop systems with glibc 2.35+ (for example Ubuntu 22.04 or newer) and an X11/XWayland display. AppImage files may need **Properties → Permissions → Allow executing as a program** once; see the [AppImage quickstart](https://docs.appimage.org/introduction/quickstart.html). If FUSE mounting is unavailable, the AppImage also supports `--appimage-extract-and-run`. Native builds are checked on Windows Server 2022, macOS 15 (both architectures), and Ubuntu 22.04. Other CPU architectures and sandboxed game packages are not covered by these binaries.
 
 ### Standard and portable installations
 
@@ -62,15 +68,31 @@ Depending on your keyboard settings, use **Fn + F8/F9**. The ID is case-sensitiv
 
 The installer follows an existing `Portable.ini`; it does not create one or switch the game into portable mode. Portable Windows/Linux installs must be in a folder your user can write to. Custom, sandboxed or distribution-specific locations can be supplied explicitly. There is no recursive disk scan.
 
-From a terminal, inside the extracted package:
+The graphical installer detects an existing portable marker when you select the game and shows the resulting data folder. The optional custom data folder must agree with the portable marker. Installation, removal and the OBS server use the same selected location.
+
+<details>
+<summary>Optional source/script installation (requires Python 3.9+)</summary>
+
+The `HypeRate-ITGmania-v0.7.0.zip` source package retains the original script starters for developers and existing workflows:
+
+| System | Install | Uninstall | Optional OBS server |
+| --- | --- | --- | --- |
+| Windows | `Install Windows.cmd` | `Uninstall Windows.cmd` | `Stream-Overlay Windows.cmd` |
+| macOS | `Install macOS.command` | `Uninstall macOS.command` | `Stream-Overlay macOS.command` |
+| Linux | `sh "Install Linux.sh"` | `sh "Uninstall Linux.sh"` | `sh "Stream-Overlay Linux.sh"` |
+
+From the fully extracted package:
 
 ```sh
 python3 tools/install.py install --interactive
 python3 tools/install.py install --game-dir "/path/to/itgmania"
 python3 tools/install.py install --game-dir "/path/to/itgmania" --data-dir "/path/to/user-data"
+python3 tools/desktop.py
 ```
 
-On Windows use `py -3` in place of `python3`. `--app` remains an alias for `--game-dir` for existing macOS commands. For a portable installation, specify `--game-dir` on every install/uninstall/OBS invocation, or use the interactive starter and select that game. The installer refuses a conflicting explicit data folder.
+On Windows use `py -3` in place of `python3`. `--app` remains an alias for `--game-dir`. For portable script installations, select the same game with `--game-dir` each time. The CLI installer needs `pgrep` on macOS/Linux (usually supplied by `procps` on Linux). Running the desktop UI from source also needs Tk, usually `python3-tk` on Linux. No pip dependencies are needed to run the source tools.
+
+</details>
 
 Six Lua files are installed under the selected data folder:
 
@@ -91,12 +113,7 @@ ITGmania merges user theme files with its bundled resources. The installer adds 
 
 Quit ITGmania and run the new release's installer again for the same game/data folder. Your ID and compact positions are retained. Upgrading from the earlier three-line banner converts its height once; the old default of 64 becomes 44.
 
-Run the matching **Uninstall** starter from the table, or:
-
-```sh
-python3 tools/install.py uninstall --interactive
-python3 tools/install.py uninstall --game-dir "/path/to/portable-itgmania"
-```
+Open the desktop application, select the same game/data folder and click **Uninstall**. Script users can still run the matching Uninstall starter or `python3 tools/install.py uninstall --interactive`.
 
 Installed module files are moved into a backup. The host permission is removed only if this installer originally added it. Your personal `Save/HypeRate.json` remains in place. `--data-dir` also allows removal when the original game application is no longer installed.
 
@@ -150,7 +167,7 @@ If it stays on **Waiting for pulse**, check that the HypeRate source is still br
 
 The in-game banner is already visible in a game capture. For a separate foot-camera/game composition, the package also includes an independent browser overlay.
 
-1. Run the **Stream-Overlay** starter for your system from the table above. Select the same game/data folder used during installation. Keep its terminal window open during the recording/stream.
+1. Open the desktop application, select the same game/data folder used during installation, and click **Start OBS pulse band**. Keep the window open during the recording/stream.
 2. Add an OBS **Browser Source**, with “Local file” disabled.
 3. Set the URL to **`http://127.0.0.1:8123/overlay`**, width **1080**, height **360**.
 4. Place and scale it between your foot camera and game capture.
@@ -158,7 +175,7 @@ The in-game banner is already visible in a game capture. For a separate foot-cam
 
 It reads the ID already saved by the game and checks for changes every three seconds. You do not need to enter your ID or key again. ITGmania can be closed while this source runs, but the HypeRate app/device must keep broadcasting.
 
-The setup page is at `http://127.0.0.1:8123/`. `/preview` is a clearly marked **simulated-data preview** with no HypeRate connection; use `/overlay` for live recordings. Stop the local server with **Ctrl+C**.
+The setup page is at `http://127.0.0.1:8123/`. `/preview` is a clearly marked **simulated-data preview** with no HypeRate connection; use `/overlay` for live recordings. Click **Stop OBS pulse band** or close the desktop application to stop the server. With a script starter, use **Ctrl+C**.
 
 For a different port or ITGmania data folder:
 
@@ -166,7 +183,7 @@ For a different port or ITGmania data folder:
 python3 tools/stream_server.py --port 8123 --data-dir "$HOME/Library/Application Support/ITGmania"
 ```
 
-The server uses only Python's standard library and binds to `127.0.0.1`. There are no npm or pip dependencies. The game module works independently of this optional server.
+The server binds to `127.0.0.1`. The desktop application includes its runtime; the optional script starter uses Python’s standard library. The game module works independently of this optional server.
 
 ## Manual installation
 
@@ -184,7 +201,7 @@ Restart ITGmania and press F8. Automated installers are available on all three p
 
 ## Data and the application key
 
-The addon stores your ID and display preferences in `Save/HypeRate.json`. Up to 60 seconds of heart-rate history stays in memory; no pulse-history files are written. Connections go directly to HypeRate over WSS. The optional browser source maintains its own history and connection.
+The addon stores your ID and display preferences in `Save/HypeRate.json`. The desktop application separately remembers the selected installation folders in `HypeRate-ITGmania/desktop.json` under Application Support (macOS), AppData (Windows), or the XDG config folder (Linux); this file contains no ID or pulse data. Up to 60 seconds of heart-rate history stays in memory; no pulse-history files are written. Connections go directly to HypeRate over WSS. The optional browser source maintains its own history and connection.
 
 **The bundled application key in `config.lua` is intentionally public**, allowing ID-only setup. It can be read from this repository and from downloaded packages. It is not a private user credential; never add your own private keys or personal settings to a pull request. Future key changes may require an addon update.
 
@@ -205,11 +222,13 @@ python3 tools/package.py
 
 The JavaScript checks require Node.js 22+. Installer/HTTP tests use temporary directories, not your real game settings. See [validation and limitations](VALIDATION.md), [contribution guidance](CONTRIBUTING.md), and the [changelog](CHANGELOG.md).
 
+Standalone downloads are built by [Desktop installers](.github/workflows/desktop.yml) using [PyInstaller](https://pyinstaller.org/). Each native binary runs its own GUI/install/update/uninstall/HTTP self-test against a temporary synthetic game before upload. Tagged builds attach all four native downloads and `SHA256SUMS-native.txt` to an existing GitHub release. See [native build instructions](packaging/README.md).
+
 An optional live integration probe is available as `node tools/probe.mjs YOUR_ID`. It prints event/status information and a count of received measurements, without printing tokens or BPM values. It requires an actively broadcasting device and is not part of CI.
 
 ## Credits and license
 
-Addon code is licensed under [MIT](LICENSE). Built for [ITGmania](https://www.itgmania.com/) and [Simply Love](https://github.com/Simply-Love/Simply-Love-SM5), using [HypeRate](https://www.hyperate.io/). Theme artwork and Wendy font files are not included in the addon; the screenshots depict those projects in use and their respective rights remain with their owners.
+Addon code is licensed under [MIT](LICENSE). Standalone downloads include third-party runtime components; see [distribution notices](packaging/THIRD_PARTY_NOTICES.md). Built for [ITGmania](https://www.itgmania.com/) and [Simply Love](https://github.com/Simply-Love/Simply-Love-SM5), using [HypeRate](https://www.hyperate.io/). Theme artwork and Wendy font files are not included in the addon; the screenshots depict those projects in use and their respective rights remain with their owners.
 
 Installer path references: ITGmania 1.3.0 [Windows mounts](https://github.com/itgmania/itgmania/blob/v1.3.0/src/arch/ArchHooks/ArchHooks_Win32Static.cpp), [Linux mounts](https://github.com/itgmania/itgmania/blob/v1.3.0/src/arch/ArchHooks/ArchHooks_Unix.cpp), [macOS mounts](https://github.com/itgmania/itgmania/blob/v1.3.0/src/arch/ArchHooks/ArchHooks_MacOSX.mm).
 

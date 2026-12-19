@@ -1,25 +1,25 @@
-# HypeRate für ITGmania · v0.6.0
+# HypeRate für ITGmania · v0.7.0
 
 Live-Herzfrequenz als eigenständiges Lua-Modul für **Simply Love 5.9 / ITGmania 1.3 oder neuer**. Nutzer geben nur ihre HypeRate-ID ein. Der Anwendungsschlüssel ist bereits enthalten. Das Spiel zeigt eine eigene Banderole mit großem Puls in der Simply-Love-Schrift „Wendy“, Empfangsstatus, 30-Sekunden-Änderung und 60-Sekunden-Verlauf. Das Spielmodul braucht kein Begleitprogramm, keinen Engine-Build und keine Änderungen an bestehenden Theme-Skripten. Optional enthält das Paket ein weiteres Pulsband als separate Browserquelle für Aufnahme und Stream.
 
-## Installation auf Windows, macOS und Linux
+## Installation ohne Python
 
-1. ITGmania einmal starten und anschließend schließen.
-2. Das gesamte ZIP entpacken. **Python 3.9+** muss installiert sein; zusätzliche pip-Pakete sind nicht nötig. Den passenden Starter verwenden:
+1. Den passenden eigenständigen Installer von [GitHub Releases](https://github.com/HypeRate/itgmania/releases/latest) herunterladen:
 
-   | System | Installation | Deinstallation | Optionales OBS-Pulsband |
-   | --- | --- | --- | --- |
-   | Windows | `Install Windows.cmd` | `Uninstall Windows.cmd` | `Stream-Overlay Windows.cmd` |
-   | macOS | `Install macOS.command` | `Uninstall macOS.command` | `Stream-Overlay macOS.command` |
-   | Linux | `sh "Install Linux.sh"` | `sh "Uninstall Linux.sh"` | `sh "Stream-Overlay Linux.sh"` |
+   | System | Paket |
+   | --- | --- |
+   | Windows x64 | `…-Windows-x64.exe` doppelklicken |
+   | Mac mit Apple Silicon | `…-macOS-arm64.dmg` öffnen, App nach Programme ziehen und starten |
+   | Mac mit Intel | `…-macOS-x64.dmg` öffnen, App nach Programme ziehen und starten |
+   | Linux x86_64 | `…-Linux-x86_64.AppImage` in den Dateieigenschaften ausführbar machen und doppelklicken |
 
-   Bei Rückfrage den Spielordner mit `Themes` angeben, am Mac die `.app`. Bei mehreren Spielen das tatsächlich verwendete auswählen. Unter Windows Python mit Launcher/PATH installieren, unter Linux werden `python3` und `pgrep` (meist Paket `procps`) benötigt. Alternativ im Paketordner ausführen:
+2. ITGmania einmal starten und anschließend schließen. Im HypeRate-Fenster den Spielordner mit `Themes` auswählen, am Mac die `.app`. Übliche Pfade werden automatisch erkannt. Bei Bedarf kann ein eigener Datenordner gewählt werden.
+3. **Install / Update** anklicken. Das Fenster zeigt Ergebnis und Backupordner. Python und die grafische Oberfläche sind bereits im Download enthalten.
+4. ITGmania starten, im Hauptmenü **F8** drücken und die HypeRate-ID eingeben. Groß-/Kleinschreibung bleibt erhalten. Mit **Enter** bestätigen.
 
-   ```sh
-   python3 tools/install.py install --interactive
-   ```
+Im selben Fenster stehen **Uninstall** und **Start OBS pulse band** bereit. Die gewählten Ordner werden für den nächsten Start gespeichert. Der Windows-Installer ist unsigniert; die Mac-App ist ad-hoc signiert, aber nicht Apple-notarisiert. Eine Freigabe beim ersten Öffnen kann erforderlich sein: [Apples Anleitung](https://support.apple.com/de-de/102445). Linux benötigt ein grafisches x86_64-System mit glibc 2.35+ und X11/XWayland; bei fehlendem FUSE unterstützt das AppImage auch `--appimage-extract-and-run`.
 
-3. ITGmania starten, im Hauptmenü **F8** drücken und die HypeRate-ID eingeben. Groß-/Kleinschreibung bleibt erhalten. Mit **Enter** bestätigen.
+Das ZIP mit den bisherigen `.cmd`-, `.command`- und `.sh`-Startern bleibt optional für die Installation aus dem Quellcode verfügbar; **nur diese Skriptvariante** benötigt Python 3.9+. Die eigenständigen Downloads benötigen keine Python-Installation. Details zu Skriptaufrufen und Builds stehen in der [englischen Anleitung](../README.md#quick-start).
 
 Je nach macOS-Tastatureinstellung ist zusätzlich die **Fn**-Taste nötig. Die ID ist die HypeRate-Geräte-/Session-ID, keine komplette Widget-URL. Die HypeRate-App muss laufend senden.
 
@@ -104,7 +104,7 @@ Eigene vorhandene Hosts zusätzlich beibehalten. Die Freigabe lässt sich absich
 
 ## Deinstallation
 
-ITGmania schließen und den passenden **Uninstall**-Starter aus der Tabelle verwenden oder ausführen:
+ITGmania schließen, im Desktop-Installer denselben Spiel-/Datenordner auswählen und **Uninstall** anklicken. Bei Verwendung der Python-Skripte alternativ ausführen:
 
 ```sh
 python3 tools/install.py uninstall --interactive
@@ -116,7 +116,7 @@ Die installierten Moduldateien werden in den Backupordner verschoben. Die Hostfr
 
 Die zusätzliche Browserquelle wird in **OBS zwischen Fußkamera und Spielfeld** platziert. Sie ist optional und unabhängig von der neuen Banderole direkt im Spiel. Wer nur das Spiel aufnimmt, bekommt die Spielbanderole bereits in der Aufnahme; für eine eigene Kamera-/Spiel-Komposition steht dieses separate Streamband zur Verfügung.
 
-1. Den passenden **Stream-Overlay**-Starter aus der Tabelle öffnen und denselben Spiel-/Datenordner wie bei der Installation auswählen. Er benötigt Python 3.9+ und öffnet die lokale Einrichtungsseite. Das Terminalfenster während der Aufnahme geöffnet lassen; Ctrl+C stoppt den Dienst.
+1. Im Desktop-Installer denselben Spiel-/Datenordner wählen und **Start OBS pulse band** anklicken. Das Fenster während der Aufnahme geöffnet lassen; **Stop OBS pulse band** oder Schließen des Fensters beendet den Dienst. Alternativ bleiben die bisherigen Python-Starter verwendbar.
 2. In OBS eine **Browserquelle** anlegen. „Lokale Datei“ ausschalten. URL: **`http://127.0.0.1:8123/overlay`**, Breite **1080**, Höhe **360**.
 3. Das Band im Aufnahme-Layout zwischen Fußkamera und Spielaufnahme platzieren und auf die gewünschte Breite skalieren. Beide Optionen zum Herunterfahren/Neuladen der Browserquelle beim Szenenwechsel ausgeschaltet lassen, damit der Verlauf erhalten bleibt.
 

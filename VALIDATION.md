@@ -7,10 +7,26 @@ Version 0.5.0 was exercised on macOS with ITGmania 1.3.0 and Simply Love 5.9.0.
 - **24 client/compact-layout checks:** ID validation, correct-channel filtering, rejected or malformed readings, subscription status, stale data, keepalive, reconnect/backoff, callback lifetime, timeouts, aspect ratios, migration, and context-specific positions.
 - **Module lifecycle/input checks:** persistent SystemLayer initialization, command-name collisions, ID entry, native input isolation during editing, save/cancel, banner height/inset, mode switching, and restoration of foreign actor wrappers.
 - **History/banner checks:** 30-second warm-up, positive/negative change, interpolation for irregular updates, gaps, stale data, bounded memory, settings migration, and non-overlapping layout at 4:3 through ultrawide aspect ratios.
-- **23 Python tests:** installer backups and upgrades, uninstall, preference preservation, symlink/local-change handling, platform-specific defaults, portable layouts, ambiguous discovery, process checks, local HTTP routes, ID changes, missing configuration, and host/origin restrictions.
+- **25 Python tests:** installer backups and upgrades, uninstall, preference preservation, symlink/local-change handling, platform-specific defaults, portable layouts, ambiguous discovery, process checks, local HTTP routes, ID changes, missing configuration, and host/origin restrictions.
 - **10 JavaScript tests:** stream history/delta, gaps, stale readings, memory bounds, graph range, subscription protocol, keepalive, reconnect, and ID changes.
 
 All tests use synthetic IDs/readings or temporary directories. No live HypeRate device is needed for CI.
+
+## Standalone desktop distributions (0.7.0)
+
+The **Desktop installers** workflow builds native Windows x64, macOS arm64,
+macOS x64 and Linux x86_64 downloads. Each build runs the actual frozen
+application with its bundled Python/Tcl/Tk runtime. The check opens the Tk GUI,
+installs and updates a synthetic portable game, compares all six installed Lua
+files with bundled assets, checks the local OBS HTTP routes, uninstalls, and
+verifies exact preservation of preferences and the synthetic ID.
+
+This verifies the packaged application rather than only testing Python source.
+The desktop self-test writes a JSON report, and publication requires all four
+native jobs to pass. Mac app signatures are verified locally in their build job;
+this is an ad-hoc integrity signature, not Apple notarization. Windows builds
+are unsigned. Linux AppImages are tested with extraction under Xvfb, not with
+FUSE mounting on a physical desktop.
 
 ## On-device checks
 
