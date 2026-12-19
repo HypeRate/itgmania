@@ -1,0 +1,134 @@
+/* Only the illustrated hero is animated. Notes travel up toward the receptors. */
+.arcade { --note-travel: 268px; --heartbeat: 400ms; }
+.cabinet-band strong { min-width: 1.65em; font-variant-numeric: tabular-nums; }
+.cabinet-band .cabinet-change { min-width: 90px; }
+.arcade .falling { left: calc(var(--lane) * 25% + 12.5% - 31px); right: auto; }
+.arcade .n1 { --lane: 0; --note-delay: -2.4s; }
+.arcade .n2 { --lane: 1; --note-delay: -1.6s; }
+.arcade .n3 { --lane: 3; --note-delay: 0s; }
+.arcade .n4 { --lane: 2; --note-delay: -.8s; top: 190px; fill: #b98aff; }
+.arcade.motion-ready .falling {
+  top: 22px;
+  animation: note-rise 3.2s linear infinite;
+  animation-delay: var(--note-delay);
+  animation-play-state: paused;
+  will-change: translate;
+}
+.arcade.motion-ready .receptors svg {
+  animation: receptor-hit 3.2s linear infinite;
+  animation-play-state: paused;
+}
+.arcade .receptors svg:nth-child(1) { animation-delay: -2.4s; --hit: var(--pink); }
+.arcade .receptors svg:nth-child(2) { animation-delay: -1.6s; --hit: var(--cyan); }
+.arcade .receptors svg:nth-child(3) { animation-delay: -.8s; --hit: #b98aff; }
+.arcade .receptors svg:nth-child(4) { animation-delay: 0s; --hit: var(--lime); }
+.arcade.motion-ready .cabinet-band .heart {
+  transform-origin: center;
+  animation: preview-heartbeat var(--heartbeat) ease-out infinite;
+  animation-play-state: paused;
+}
+.arcade.motion-ready .judgment {
+  animation: judgment-pop .8s ease-out infinite;
+  animation-play-state: paused;
+}
+.arcade.motion-running .falling,
+.arcade.motion-running .receptors svg,
+.arcade.motion-running .cabinet-band .heart,
+.arcade.motion-running .judgment { animation-play-state: running; }
+.motion-toggle {
+  background: #232239;
+  border: 1px solid #625470;
+  color: #e4d7f0;
+  border-radius: 5px;
+  font: 800 12px/1.3 Nunito, system-ui, sans-serif;
+  letter-spacing: 0;
+  padding: 5px 9px;
+  margin: -4px 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.motion-toggle:hover { background: #38304e; color: white; }
+.motion-toggle[hidden] { display: none; }
+.cabinet-top > .sample-tag { margin-left: auto; }
+.cabinet-bottom { align-items: center; gap: 8px; }
+@keyframes note-rise {
+  0% { translate: 0 var(--note-travel); opacity: 0; }
+  7% { opacity: 1; }
+  94% { opacity: 1; }
+  96% { translate: 0 0; opacity: 1; }
+  100% { translate: 0 -12px; opacity: 0; }
+}
+@keyframes receptor-hit {
+  0%, 90% { stroke: #59607a; fill: transparent; scale: 1; }
+  96% { stroke: var(--hit); fill: var(--hit); scale: 1.09; }
+  100% { stroke: #59607a; fill: transparent; scale: 1; }
+}
+@keyframes preview-heartbeat {
+  0%, 100% { scale: 1; }
+  18% { scale: 1.16; }
+  48% { scale: 1; }
+}
+@keyframes judgment-pop {
+  0% { scale: 1.025; }
+  30%, 100% { scale: 1; }
+}
+@media (max-width: 1100px) {
+  .cabinet-band .cabinet-change { min-width: 75px; }
+}
+@media (max-width: 480px) {
+  .arcade { --note-travel: 233px; }
+  .arcade .falling { left: calc(var(--lane) * 25% + 12.5% - 26.5px); }
+  .cabinet-band .cabinet-change { min-width: 67px; }
+  .motion-toggle { font-size: 11px; padding: 5px 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* The controller starts paused. A deliberate Play enables this preview only. */
+  .arcade.motion-opt-in.motion-ready .falling { animation: note-rise 3.2s linear infinite paused !important; animation-delay: var(--note-delay) !important; }
+  .arcade.motion-opt-in.motion-ready .receptors svg { animation: receptor-hit 3.2s linear infinite paused !important; }
+  .arcade.motion-opt-in.motion-ready .receptors svg:nth-child(1) { animation-delay: -2.4s !important; }
+  .arcade.motion-opt-in.motion-ready .receptors svg:nth-child(2) { animation-delay: -1.6s !important; }
+  .arcade.motion-opt-in.motion-ready .receptors svg:nth-child(3) { animation-delay: -.8s !important; }
+  .arcade.motion-opt-in.motion-ready .cabinet-band .heart { animation: preview-heartbeat var(--heartbeat) ease-out infinite paused !important; }
+  .arcade.motion-opt-in.motion-ready .judgment { animation: judgment-pop .8s ease-out infinite paused !important; }
+  .arcade.motion-opt-in.motion-running .falling,
+  .arcade.motion-opt-in.motion-running .receptors svg,
+  .arcade.motion-opt-in.motion-running .cabinet-band .heart,
+  .arcade.motion-opt-in.motion-running .judgment { animation-play-state: running !important; }
+}
+
+/* Show both addon surfaces in the entry point; preview the OBS band in context. */
+html { overflow-x: clip; }
+.included-previews { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; margin: 24px 0 -12px; font-size: 14px; font-weight: 800; }
+.included-previews a { text-decoration-color: #6b547d; }
+.included-previews span { color: var(--pink); }
+.stream-preview-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.stream-preview-controls .mock-label { margin: 0; text-align: left; }
+.stream-preview-controls .motion-toggle { margin: 0; }
+.stream-band strong { min-width: 105px; font-variant-numeric: tabular-nums; }
+.stream-band > span { min-width: 67px; }
+.stream-visual.motion-ready .stream-band .heart { animation: preview-heartbeat var(--heartbeat, 400ms) ease-out infinite; animation-play-state: paused; }
+.stream-visual.motion-running .stream-band .heart { animation-play-state: running; }
+@media (max-width: 800px) { .included-previews { justify-content: center; } }
+@media (max-width: 480px) {
+  .topbar nav>a[href="#install"] { display: none; }
+  .included-previews { font-size: 12px; gap: 6px; }
+  .stream-band { gap: 8px; padding-inline: 8px; }
+  .stream-band strong { min-width: 88px; font-size: 27px; }
+  .stream-band > span { min-width: 58px; font-size: 10px; }
+  .stream-preview-controls .mock-label { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade:not(.motion-opt-in) .n1 { top: 170px; }
+  .arcade:not(.motion-opt-in) .n2 { top: 245px; }
+  .arcade:not(.motion-opt-in) .n3 { top: 110px; }
+  .arcade:not(.motion-opt-in) .n4 { top: 190px; }
+  .stream-visual.motion-opt-in.motion-ready .stream-band .heart { animation: preview-heartbeat var(--heartbeat, 400ms) ease-out infinite paused !important; }
+  .stream-visual.motion-opt-in.motion-running .stream-band .heart { animation-play-state: running !important; }
+}
+
+.obs-source { padding: 16px 18px; border-left: 3px solid var(--pink); background: #1a1d35; border-radius: 4px; margin: 22px 0; }
+.obs-source strong, .obs-source span { display: block; font-size: 13px; }
+.obs-source code { display: block; color: var(--cyan); font-size: 14px; margin: 7px 0; overflow-wrap: anywhere; }
+.obs-source span { color: var(--muted); line-height: 1.5; }
+
+.tiny-arrows { display: flex; justify-content: space-around; gap: 5px; letter-spacing: 0; }

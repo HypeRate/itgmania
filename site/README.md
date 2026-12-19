@@ -1,6 +1,6 @@
 # ITGmania landing page
 
-English, buildless static site for **https://itgmania.hyperate.io/**. Serve this directory with any static HTTP server. No npm dependencies, visitor accounts, analytics scripts, API keys or live HypeRate connection are used. The interactive chart is explicitly labelled sample data.
+English, buildless static site for **https://itgmania.hyperate.io/**. Serve this directory with any static HTTP server. No npm dependencies, visitor accounts, analytics scripts, API keys or live HypeRate connection are used. The interactive chart, animated hero and OBS layout preview are explicitly labelled sample data. Both animated previews use a periodic synthetic pulse with a matching 60-second trace and 30-second change. Their hearts beat at the displayed BPM; game notes scroll toward the receptors. The OBS preview shows the band between an illustrated foot camera and game capture. A Pause / Play button controls the preview. It starts paused for reduced-motion preferences and suspends while offscreen or in a hidden tab.
 
 Local preview: `python3 -m http.server 4183 --directory site` from the repository root.
 
