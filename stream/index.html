@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HypeRate · Stream-Pulsband</title><link rel="stylesheet" href="/setup.css"></head>
+<body><main>
+  <p class="eyebrow">HYPERATE × ITGMANIA</p>
+  <h1>Dein Puls. Mitten im Clip.</h1>
+  <p class="intro">Das optionale OBS-Band sitzt in deiner Aufnahme zwischen Fußkamera und Spielfeld. Das Spiel besitzt zusätzlich seine eigene Pulsbanderole.</p>
+  <div class="preview"><iframe src="/overlay" title="Dein Live-Pulsband"></iframe></div>
+  <section><h2>In OBS einsetzen</h2><ol>
+    <li>Eine <strong>Browserquelle</strong> hinzufügen. „Lokale Datei“ ausgeschaltet lassen.</li>
+    <li>Als URL <a href="/overlay">die Live-Ansicht</a> verwenden: gleiche Adresse wie diese Seite, mit <code>/overlay</code> am Ende. Standard: <code>http://127.0.0.1:8123/overlay</code>.</li>
+    <li>Breite <strong>1080</strong>, Höhe <strong>360</strong>. Das Band zwischen Fußkamera und Spielaufnahme platzieren und gemeinsam skalieren.</li>
+    <li>„Quelle herunterfahren, wenn nicht sichtbar“ und „Browser aktualisieren, wenn Szene aktiv wird“ ausschalten, damit der Verlauf beim Szenenwechsel erhalten bleibt.</li>
+  </ol></section>
+  <section class="details"><div><h2>Eine ID reicht.</h2><p>Das Band übernimmt die mit F8 im Spiel gespeicherte HypeRate-ID. Änderungen kommen automatisch an. Die HypeRate-App muss laufend senden; das Spiel muss für das Band nicht geöffnet bleiben.</p></div><div><h2>Echte Messungen.</h2><p>Der Vergleich erscheint nach 30 Sekunden Empfang. Die Kurve zeigt die letzten 60 Sekunden; ihre beschriftete Skala passt sich an. Fehlende Messungen bleiben Lücken. Nach 15 Sekunden ohne Puls verschwindet der Livewert.</p></div></section>
+  <p class="note">Dieses Terminalfenster während der Aufnahme geöffnet lassen. Nach einem Neuladen beginnt der Verlauf neu. Pulsdaten bleiben im Arbeitsspeicher der Browserquelle; es wird keine Aufzeichnung gespeichert.</p>
+  <p><a href="/overlay" target="_blank" rel="noopener">Live-Band separat öffnen ↗</a><span class="separator"> · </span><a href="/preview" target="_blank" rel="noopener">Vorschau mit gekennzeichneten Beispieldaten ↗</a></p>
+</main></body></html>

@@ -1,0 +1,32 @@
+# Validation
+
+Version 0.5.0 was exercised on macOS with ITGmania 1.3.0 and Simply Love 5.9.0.
+
+## Automated checks
+
+- **24 client/compact-layout checks:** ID validation, correct-channel filtering, rejected or malformed readings, subscription status, stale data, keepalive, reconnect/backoff, callback lifetime, timeouts, aspect ratios, migration, and context-specific positions.
+- **Module lifecycle/input checks:** persistent SystemLayer initialization, command-name collisions, ID entry, native input isolation during editing, save/cancel, banner height/inset, mode switching, and restoration of foreign actor wrappers.
+- **History/banner checks:** 30-second warm-up, positive/negative change, interpolation for irregular updates, gaps, stale data, bounded memory, settings migration, and non-overlapping layout at 4:3 through ultrawide aspect ratios.
+- **13 Python tests:** installer backups and upgrades, uninstall, preference preservation, symlink/local-change handling, local HTTP routes, ID changes, missing configuration, and host/origin restrictions.
+- **10 JavaScript tests:** stream history/delta, gaps, stale readings, memory bounds, graph range, subscription protocol, keepalive, reconnect, and ID changes.
+
+All tests use synthetic IDs/readings or temporary directories. No live HypeRate device is needed for CI.
+
+## On-device checks
+
+Verified in the installed game: startup, real live reception, ID entry, display editing, save/cancel, the two-line banner, compact display, and full-width presentation. The banner was observed during gameplay and on selection/result screens during development. Older compact-layout and initial banner variants were iterated based on on-device screenshots.
+
+The optional browser overlay was checked in a browser with live reception, a completed 30-second comparison, rolling history, and a separately labelled simulated preview.
+
+Public documentation screenshots use simulated readings, not recorded personal heart-rate data. The in-game screenshot fixture is only used for documentation and is not part of the distributed addon.
+
+## Limits
+
+- macOS is the only platform tested on-device. Windows/Linux instructions are manual and unverified.
+- Designed for Simply Love's module system, not arbitrary themes or stock StepMania.
+- A single device/channel per addon instance; no per-song statistics or saved pulse history.
+- The banner reserves vertical space by fitting the game vertically below it. Full width is retained.
+- Server availability, sensor transmission, device-ID correctness, and application-key activation remain external requirements.
+- OBS instructions target its Browser Source. No automatic changes are made to OBS scenes.
+
+Run commands are listed in the main [README](README.md).

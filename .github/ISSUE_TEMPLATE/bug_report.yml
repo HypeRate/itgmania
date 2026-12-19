@@ -1,0 +1,38 @@
+name: Bug report
+description: Report an issue with the ITGmania addon or optional stream overlay.
+body:
+  - type: markdown
+    attributes:
+      value: Do not include personal HypeRate IDs, private keys, or personal heart-rate data. Use private security reporting for vulnerabilities.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions and platform
+      description: ITGmania, Simply Love, addon version, and operating system.
+      placeholder: ITGmania 1.3.0 / Simply Love 5.9.0 / addon 0.5.0 / macOS
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include expected behavior and steps to reproduce.
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      options:
+        - In-game banner or compact HUD
+        - Connection or device-ID entry
+        - Installer or uninstaller
+        - Optional OBS browser source
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Connection state and sanitized diagnostics
+      description: Displayed state, installation method, and optional screenshots with personal details removed.
