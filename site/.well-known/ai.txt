@@ -1,0 +1,13 @@
+# Informational discovery hints. This format is experimental, not an access-control standard.
+# robots.txt remains the crawl-access policy. Existing licenses remain unchanged.
+Site-Name: HypeRate for ITGmania
+Site-URL: https://itgmania.hyperate.io/
+Robots: https://itgmania.hyperate.io/robots.txt
+Sitemap: https://itgmania.hyperate.io/sitemap.xml
+Documentation: https://itgmania.hyperate.io/llms.txt
+Summary: https://itgmania.hyperate.io/ai/summary.json
+Contact: mailto:hello@hyperate.io
+Indexing: allow-public-documentation
+Summarization: allow-public-documentation
+Training: unspecified
+# No new training license or rights to third-party artwork are granted by this file.

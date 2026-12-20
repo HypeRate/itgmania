@@ -1,0 +1,44 @@
+.hero h1 .hero-product-name { display: block; font: 800 14px/1.5 Nunito, system-ui, sans-serif; text-transform: uppercase; letter-spacing: 2.6px; color: var(--cyan); text-shadow: none; margin-bottom: 17px; }
+.faq-content { min-width: 0; }
+.faq-search { margin-bottom: 25px; }
+.faq-search label { display: block; font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+.faq-search-row { display: flex; gap: 10px; }
+.faq-search input { min-width: 0; width: 100%; padding: 12px 14px; border: 1px solid #676b8c; border-radius: 6px; background: var(--deep); color: var(--text); font: inherit; font-size: 16px; }
+.faq-search input::placeholder { color: #a7aec9; }
+.faq-search input:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.faq-search button { border: 1px solid #696484; border-radius: 6px; padding: 10px 15px; color: white; background: #35314f; font-size: 15px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.faq-search button:hover { background: #4a3e64; }
+.faq-search output { display: block; color: var(--muted); font-size: 13px; margin-top: 10px; }
+.faq-list details[hidden] { display: none; }
+.footer-top { flex-wrap: wrap; }
+.footer-top>div { flex-wrap: wrap; gap: 12px 20px; }
+.about-page .topbar nav { gap: 22px; }
+.about-content { max-width: 900px; padding-top: 65px; padding-bottom: 85px; }
+.about-content h1 { font-size: clamp(40px, 5vw, 62px); }
+.about-content h2 { font-size: 33px; margin: 45px 0 18px; }
+.about-content h3 { font-size: 24px; margin: 28px 0 12px; }
+.about-content p, .about-content li { color: var(--muted); }
+.about-content a { color: var(--cyan); }
+.about-content .about-intro { font-size: 22px; color: var(--text); }
+.about-content .publisher { display: flex; gap: 20px; align-items: center; padding: 23px; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; margin: 28px 0; }
+.publisher img { width: 75px; height: 75px; object-fit: contain; }
+.publisher p { margin: 0; font-size: 16px; }
+.publisher strong { color: var(--text); font-size: 20px; }
+.about-content table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.about-content th, .about-content td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 12px 10px; }
+.about-content th { color: var(--cyan); }
+.about-content td { color: var(--muted); }
+.about-content .review-date { font-size: 14px; margin-top: 24px; }
+@media(max-width: 480px) {
+  .hero h1 .hero-product-name { font-size: 12px; letter-spacing: 2px; }
+  .faq-search-row { flex-direction: column; }
+  .faq-search button { min-height: 44px; }
+  .about-content { padding-top: 35px; }
+  .about-content .publisher { align-items: flex-start; padding: 16px; gap: 14px; }
+  .publisher img { width: 55px; height: 55px; }
+  .about-content table { font-size: 14px; }
+}
+
+.camera-placeholder { aspect-ratio: 16 / 9; }
+.camera-placeholder>img { width: 100%; height: 100%; object-fit: cover; }
+.camera-placeholder>span { background: #080b17d9; padding: 3px 6px; border-radius: 3px; }

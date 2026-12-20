@@ -1,0 +1,23 @@
+# HypeRate for ITGmania
+
+> HypeRate for ITGmania is a free, open-source Simply Love module with a live heart-rate banner, a 60-second history, a 30-second change and an optional OBS browser overlay. Standalone installers are available for Windows, macOS and Linux; no Python installation is required.
+
+Base URL: https://itgmania.hyperate.io/
+
+The publisher is HypeRate. This addon is built and tested with ITGmania 1.3.0 and Simply Love 5.9.0. The optional OBS band is a local browser source. Website examples use synthetic data. Original addon code is MIT-licensed; third-party artwork and fonts retain their own licenses.
+
+## Product documentation
+
+- [Product guide](https://itgmania.hyperate.io/overview.txt): Capabilities, requirements, installation, OBS and full FAQs.
+- [About and contact](https://itgmania.hyperate.io/about/overview.txt): Publisher, validation scope and support.
+- [Product summary](https://itgmania.hyperate.io/ai/summary.json): Machine-readable product facts and limitations.
+- [FAQ](https://itgmania.hyperate.io/ai/faq.json): The same questions and answers visible on the homepage.
+- [Software capabilities](https://itgmania.hyperate.io/ai/service.json): Schema.org SoftwareApplication.
+- [Releases RSS](https://itgmania.hyperate.io/feed.xml): Published addon releases.
+
+## Primary sources
+
+- [Addon documentation](https://raw.githubusercontent.com/HypeRate/itgmania/main/README.md): Installation, configuration and limitations.
+- [Validation notes](https://raw.githubusercontent.com/HypeRate/itgmania/main/VALIDATION.md): Checks and platform test scope.
+- [Release notes](https://github.com/HypeRate/itgmania/releases/tag/v0.7.1): Current verified installers.
+- [HypeRate](https://www.hyperate.io/about-us.html): Publisher and public contact.

@@ -70,6 +70,8 @@ jobs:
           find addon -name '*.lua' -exec luac5.1 -p {} \;
       - name: Python checks
         run: python3 -m unittest discover -s tests -p '*_test.py'
+      - name: Website discovery consistency
+        run: python3 maintenance/site_metadata.py --check
       - name: Browser client checks
         run: node --test tests/stream_test.mjs
       - name: Validate release packaging

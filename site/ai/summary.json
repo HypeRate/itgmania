@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "name": "HypeRate for ITGmania",
+  "url": "https://itgmania.hyperate.io/",
+  "language": "en",
+  "description": "HypeRate for ITGmania is a free, open-source Simply Love module with a live heart-rate banner, a 60-second history, a 30-second change and an optional OBS browser overlay. Standalone installers are available for Windows, macOS and Linux; no Python installation is required.",
+  "publisher": {
+    "name": "HypeRate",
+    "url": "https://www.hyperate.io/"
+  },
+  "version": "0.7.1",
+  "lastReviewed": "2026-12-20",
+  "requirements": {
+    "testedGame": "ITGmania 1.3.0",
+    "testedTheme": "Simply Love 5.9.0",
+    "heartRateSource": "An active HypeRate broadcast and its case-sensitive device/session ID",
+    "platforms": [
+      "Windows x64",
+      "macOS Apple Silicon",
+      "macOS Intel",
+      "Linux x86_64 with glibc 2.35+ and X11 or XWayland"
+    ],
+    "otherThemesSupported": false,
+    "pythonInstallationRequired": false
+  },
+  "features": [
+    "Live heart rate in beats per minute and connection status",
+    "Adjustable two-line in-game banner and optional compact HUD",
+    "Rolling 60-second history",
+    "Change over the previous 30 seconds",
+    "Separate OBS browser overlay",
+    "F8 to enter the HypeRate ID and F9 to edit the display",
+    "Standalone installers and uninstall support"
+  ],
+  "limitations": [
+    "Built and tested with ITGmania 1.3.0 and Simply Love 5.9.0; other themes and StepMania engines are not currently supported.",
+    "The 30-second comparison appears after 30 seconds of reception. Readings older than 15 seconds are hidden and missing samples leave gaps.",
+    "The addon does not assign fitness zones or make medical assessments.",
+    "The in-game module works independently; the desktop app must remain open while the optional OBS band is in use.",
+    "Windows installers are unsigned; macOS apps are ad-hoc signed and are not Apple-notarized.",
+    "Website illustrations use sample data, not a live sensor connection."
+  ],
+  "contact": {
+    "email": "hello@hyperate.io",
+    "issues": "https://github.com/HypeRate/itgmania/issues/new/choose"
+  },
+  "sources": [
+    "https://github.com/HypeRate/itgmania",
+    "https://github.com/HypeRate/itgmania/blob/main/VALIDATION.md",
+    "https://www.itgmania.com/",
+    "https://github.com/Simply-Love/Simply-Love-SM5"
+  ],
+  "links": {
+    "about": "https://itgmania.hyperate.io/about/",
+    "faq": "https://itgmania.hyperate.io/ai/faq.json",
+    "software": "https://itgmania.hyperate.io/ai/service.json",
+    "releases": "https://itgmania.hyperate.io/feed.xml",
+    "llms": "https://itgmania.hyperate.io/llms.txt"
+  }
+}

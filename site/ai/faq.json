@@ -1,0 +1,99 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://itgmania.hyperate.io/#faq",
+  "url": "https://itgmania.hyperate.io/#faq",
+  "name": "HypeRate for ITGmania FAQ",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://itgmania.hyperate.io/#website"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "HypeRate for ITGmania",
+    "url": "https://itgmania.hyperate.io/"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "@id": "https://itgmania.hyperate.io/#faq-what-is-it",
+      "name": "What is HypeRate for ITGmania?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HypeRate for ITGmania is a free, open-source Simply Love module that displays live heart rate in the game. It includes a two-line pulse banner, a 60-second history, a 30-second change and an optional OBS browser overlay."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://itgmania.hyperate.io/#faq-obs",
+      "name": "Does the addon include an OBS heart-rate overlay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The same desktop app starts a separate OBS pulse band. Add http://127.0.0.1:8123/overlay as a 1080 × 360 browser source and place it between the foot camera and game capture. Keep the desktop app open while using the OBS band; the in-game module works independently."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://itgmania.hyperate.io/#faq-do-i-need-a-special-heart-rate-sensor",
+      "name": "Do I need a special heart-rate sensor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You need a device supported by HypeRate and an active broadcast. Check HypeRate for compatible watches and chest straps. Enter the device/session ID, not your display name."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://itgmania.hyperate.io/#faq-do-i-need-an-api-key-or-python",
+      "name": "Do I need an API key or Python?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The application key and the installer runtime are bundled. You only enter your HypeRate ID. Developers can still use the optional source installation."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://itgmania.hyperate.io/#faq-does-this-work-with-every-theme-or-stepmania",
+      "name": "Does this work with every theme or StepMania?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Currently it is built for ITGmania’s networking API and Simply Love’s module system, with ITGmania 1.3.0 and Simply Love 5.9.0 tested. Other engines and themes need separate support."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://itgmania.hyperate.io/#faq-why-isn-t-my-pulse-showing",
+      "name": "Why isn’t my pulse showing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Make sure HypeRate is broadcasting, then press F8 and check the case-sensitive ID. Some keyboards need Fn + F8. Waiting means the connection is open but no recent pulse has arrived. Readings older than 15 seconds are hidden."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://itgmania.hyperate.io/#faq-is-this-the-song-s-bpm-or-an-effort-zone",
+      "name": "Is this the song’s BPM or an effort zone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is your measured heart rate, in beats per minute. The 30-second change and history show how it changes over time. The addon does not assign fitness zones or make medical assessments."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://itgmania.hyperate.io/#faq-does-it-record-my-heart-rate",
+      "name": "Does it record my heart rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The addon keeps a short rolling history in memory for the display; it does not save a heart-rate recording. The HypeRate ID and layout settings are saved locally. Reloading the OBS browser source starts its history again."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://itgmania.hyperate.io/#faq-how-do-i-update-or-uninstall-it",
+      "name": "How do I update or uninstall it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quit ITGmania and open the latest installer for the same game folder. Choose Install / Update or Uninstall. Updates retain the saved ID and layout; existing files are backed up. Read the full instructions."
+      }
+    }
+  ]
+}

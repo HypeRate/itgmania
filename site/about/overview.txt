@@ -1,0 +1,63 @@
+# About HypeRate for ITGmania
+
+Publisher, support and project facts
+
+About HypeRate for ITGmania
+
+A free, open-source addon that brings live heart rate to ITGmania with Simply Love, plus an optional OBS browser overlay.
+
+Published by HypeRate The project is maintained in the HypeRate GitHub organization . Meet HypeRate .
+
+What the addon does
+
+The in-game module displays live BPM and connection status in an adjustable two-line banner or compact HUD. A rolling 60-second history and a 30-second change provide context for the current reading. F8 opens the HypeRate ID entry; F9 opens the display editor.
+
+The optional OBS pulse band is a separate local browser source. Start it from the desktop app, add http://127.0.0.1:8123/overlay as a 1080 × 360 source, and keep the app open while using it. The in-game module runs independently.
+
+Compatibility and validation
+
+Component Verified scope
+
+Game and theme ITGmania 1.3.0 with Simply Love 5.9.0. Other themes and StepMania engines are not currently supported.
+
+Windows x64 installer. Automated installer, frozen application and HTTP checks. The installer is unsigned.
+
+macOS Apple Silicon and Intel installers. Automated checks for both architectures; local in-game and desktop-app validation on an Apple Silicon Mac. Apps are ad-hoc signed and not Apple-notarized.
+
+Linux x86_64 AppImage, glibc 2.35+ and X11 or XWayland. Automated installer, frozen application and HTTP checks.
+
+Heart-rate source An active HypeRate broadcast and its case-sensitive device/session ID. Standalone installers bundle the runtime; Python does not need to be installed.
+
+These are tested configurations, not a claim that every sensor, operating-system version or theme is supported. See the validation notes and requirements .
+
+Data and limitations
+
+The addon keeps its short heart-rate history in memory, without saving a heart-rate recording. The ID and display settings are saved locally. Readings older than 15 seconds are hidden; missing readings leave gaps. The 30-second comparison appears after enough readings have arrived.
+
+This display shows measured BPM and changes over time. It does not assign fitness zones or make medical assessments. Website demonstrations use synthetic sample data; the foot-camera scene is an illustration, not recorded gameplay.
+
+Contact and support
+
+Addon bugs and feature requests: GitHub issues .
+
+Community support: HypeRate Discord .
+
+General HypeRate enquiries: hello@hyperate.io , also listed on the official HypeRate contact page .
+
+Official profiles: GitHub and HypeRate on X .
+
+Open source and credits
+
+The addon source is available under the MIT license . ITGmania and Simply Love belong to their respective contributors. Screenshots, game artwork, logos and fonts retain their respective rights and licenses; the code license does not relicense third-party artwork.
+
+Project sources: HypeRate for ITGmania , ITGmania , and Simply Love .
+
+Current release: v0.7.1
+
+Published 19 December 2026 . This release fixes Mac startup and provides an English browser setup page and OBS pulse band. It includes standalone Windows, Mac and Linux downloads. Read the release notes .
+
+Project information reviewed 20 December 2026 . Subscribe to release updates .
+
+Machine-readable product information
+
+The public documentation is also available as llms.txt , a product summary , structured FAQ , and software capabilities . These files describe the same public addon; they do not contain personal heart-rate data.
